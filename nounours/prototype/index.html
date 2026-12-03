@@ -52,7 +52,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 .actions{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;align-items:center}
 /* Carte */
 #map{grid-template-rows:auto minmax(0,1fr);background:radial-gradient(60% 30% at 20% 80%,#ffffff30,transparent),radial-gradient(50% 25% at 80% 30%,#ffffff26,transparent),linear-gradient(#9ad8ff,#3d9be0)}
-.iles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:center;padding:0 16px 16px}
+.iles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:center;padding:0 16px 16px}
 .ile{position:relative;display:grid;justify-items:center;gap:4px;color:#fff;font-size:16px;text-shadow:0 2px 0 #1f6fb880}
 .ile svg{width:100%;max-height:52vh;position:relative}
 .ile.dort svg{opacity:.62}
@@ -64,8 +64,10 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 #play{grid-template-rows:auto minmax(0,1fr);background:linear-gradient(var(--sky2),var(--sky) 45%,#a8dcff)}
 .main{display:grid;grid-template-columns:clamp(96px,15vw,170px) minmax(0,1.5fr) minmax(190px,1fr);gap:14px;padding:0 16px 16px;min-height:0}
 .main[data-mode=de]{grid-template-columns:clamp(96px,15vw,170px) minmax(0,.9fr) minmax(0,1.3fr)}
-.main[data-mode=comparer]{grid-template-columns:clamp(96px,15vw,170px) minmax(0,1fr)}
-.main[data-mode=comparer] .side{display:none}
+.main[data-mode=large]{grid-template-columns:clamp(96px,15vw,170px) minmax(0,.75fr) minmax(0,1.4fr)}
+.main[data-mode=suite]{grid-template-columns:clamp(96px,15vw,170px) minmax(0,1.7fr) minmax(0,.7fr)}
+.main[data-mode=comparer],.main[data-mode=galerie]{grid-template-columns:clamp(96px,15vw,170px) minmax(0,1fr)}
+.main[data-mode=comparer] .side,.main[data-mode=galerie] .side{display:none}
 .mini{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:0}
 .mini #mini{min-height:0;flex:0 1 auto;display:flex;justify-content:center}
 .mini .ours{max-height:min(46vh,240px);width:100%}
@@ -74,6 +76,21 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 .scene.eau{background:radial-gradient(40% 12% at 30% 22%,#ffffff2e,transparent),radial-gradient(30% 10% at 72% 70%,#ffffff26,transparent),linear-gradient(#63b8f0,var(--water) 60%,var(--deep))}
 .scene.verger{background:radial-gradient(40% 14% at 70% 20%,#ffffff40,transparent),linear-gradient(#a6e39a,var(--grass) 60%,var(--grass2))}
 .main[data-mode=comparer] .scene{grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.scene.mauve{background:radial-gradient(40% 14% at 30% 20%,#ffffff40,transparent),linear-gradient(#d9cef8,#a993ea 60%,#7b5cd6)}
+.scene.soleil{background:radial-gradient(40% 14% at 70% 20%,#ffffff70,transparent),linear-gradient(#fff6cf,#ffe58a 60%,#f5c242)}
+.scene.terre{background:radial-gradient(40% 14% at 30% 20%,#ffffff50,transparent),linear-gradient(#ffe8cc,#fbc58a 60%,#ee9a4f)}
+.scene.gal{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;align-items:center;justify-items:stretch}
+.gal .card.pic{aspect-ratio:var(--ar,1);max-height:100%}
+.card.pic{overflow:hidden;min-height:84px}
+.card.pic>svg{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px)}
+.animal{width:100%;height:100%;display:grid;place-items:center}
+.animal svg{width:100%;height:100%;max-height:260px}
+.seq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%}
+.seq>div{aspect-ratio:1;border-radius:14px;background:#ffffffb0;display:grid;place-items:center}
+.seq svg{width:82%;height:82%}
+.seq .trou{border:4px dashed #fff;background:none;color:#fff;font-size:clamp(24px,5vmin,40px);font-weight:900}
+.carte{width:100%;height:100%;border-radius:16px}
+.rg{cursor:pointer}.rg.off{opacity:.25;pointer-events:none}.rg.win{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #ffd23f)}
 .side{display:grid;gap:14px;align-content:center;min-height:0}
 .side.quatre{grid-template-columns:1fr 1fr}
 .card{position:relative;min-height:76px;border-radius:24px;background:var(--paper);box-shadow:0 6px 0 #d5c08f;display:grid;place-items:center;padding:8px;transition:transform .1s,opacity .3s}
@@ -187,7 +204,9 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
  .main,.main[data-mode=de]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
  .side{grid-template-columns:minmax(0,1fr);align-content:stretch}
  .stones{gap:6px}.stones i{width:20px;height:20px;border-width:3px}
- .main[data-mode=comparer]{grid-template-columns:minmax(0,1fr)}
+ .main[data-mode=comparer],.main[data-mode=galerie]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ .main[data-mode=large],.main[data-mode=suite]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+ .scene.gal{grid-template-columns:repeat(2,minmax(0,1fr))}
  .mini{display:none}
  .side.glisser{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
  .iles{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -267,34 +286,592 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 <script type="application/json" id="contenu">
 {
- "version": "0.1.0",
- "monde": {"id": "riviere", "nom": "Rivière des Nombres"},
+ "version": "0.2.0",
+ "mondes": [
+  {
+   "id": "lettres",
+   "nom": "Forêt des Lettres",
+   "actif": false
+  },
+  {
+   "id": "riviere",
+   "nom": "Rivière des Nombres",
+   "dit": "la rivière",
+   "f": true,
+   "actif": true,
+   "fond": "eau",
+   "rares": [
+    "chapeau_pecheur",
+    "medaille"
+   ]
+  },
+  {
+   "id": "logique",
+   "nom": "Montagne Logique",
+   "dit": "la montagne",
+   "f": true,
+   "actif": true,
+   "fond": "mauve",
+   "rares": [
+    "chapeau_magicien",
+    "baguette"
+   ]
+  },
+  {
+   "id": "jardin",
+   "nom": "Jardin Découverte",
+   "dit": "le jardin",
+   "f": false,
+   "actif": true,
+   "fond": "soleil",
+   "rares": [
+    "couronne_fleurs",
+    "tournesol"
+   ]
+  },
+  {
+   "id": "voyage",
+   "nom": "Île du Tour du Monde",
+   "dit": "l’île du Tour du Monde",
+   "f": true,
+   "actif": true,
+   "fond": "terre",
+   "rares": [
+    "jumelles",
+    "globe"
+   ]
+  }
+ ],
  "choses": {
-  "poisson": {"sg": "poisson", "pl": "poissons", "f": false, "cont": "seau"},
-  "canard": {"sg": "canard", "pl": "canards", "f": false, "cont": "seau"},
-  "grenouille": {"sg": "grenouille", "pl": "grenouilles", "f": true, "cont": "seau"},
-  "pomme": {"sg": "pomme", "pl": "pommes", "f": true, "cont": "panier"}
+  "poisson": {
+   "sg": "poisson",
+   "pl": "poissons",
+   "f": false,
+   "cont": "seau"
+  },
+  "canard": {
+   "sg": "canard",
+   "pl": "canards",
+   "f": false,
+   "cont": "seau"
+  },
+  "grenouille": {
+   "sg": "grenouille",
+   "pl": "grenouilles",
+   "f": true,
+   "cont": "seau"
+  },
+  "pomme": {
+   "sg": "pomme",
+   "pl": "pommes",
+   "f": true,
+   "cont": "panier"
+  }
+ },
+ "paysages": {
+  "mer": {
+   "nom": "la mer",
+   "ou": "dans la mer"
+  },
+  "montagne": {
+   "nom": "la montagne",
+   "ou": "à la montagne"
+  },
+  "campagne": {
+   "nom": "la campagne",
+   "ou": "à la campagne"
+  },
+  "ville": {
+   "nom": "la ville",
+   "ou": "en ville"
+  },
+  "desert": {
+   "nom": "le désert",
+   "ou": "dans le désert"
+  },
+  "banquise": {
+   "nom": "la banquise",
+   "ou": "sur la banquise"
+  },
+  "foret": {
+   "nom": "la forêt",
+   "ou": "dans la forêt"
+  }
+ },
+ "animaux": [
+  {
+   "id": "dauphin",
+   "nom": "le dauphin",
+   "milieu": "mer"
+  },
+  {
+   "id": "manchot",
+   "nom": "le manchot",
+   "milieu": "banquise"
+  },
+  {
+   "id": "chameau",
+   "nom": "le chameau",
+   "milieu": "desert"
+  },
+  {
+   "id": "vache",
+   "nom": "la vache",
+   "milieu": "campagne"
+  },
+  {
+   "id": "ecureuil",
+   "nom": "l’écureuil",
+   "milieu": "foret"
+  }
+ ],
+ "lieux": {
+  "mer": "la mer",
+  "plage": "la plage",
+  "riviere": "la rivière",
+  "foret": "la forêt",
+  "montagne": "la montagne",
+  "village": "le village",
+  "route": "la route"
+ },
+ "couleurs": {
+  "rouge": {
+   "hex": "#e63946",
+   "fem": "rouge"
+  },
+  "bleu": {
+   "hex": "#3a86ff",
+   "fem": "bleue"
+  },
+  "jaune": {
+   "hex": "#ffd23f",
+   "fem": "jaune"
+  },
+  "vert": {
+   "hex": "#38b000",
+   "fem": "verte"
+  },
+  "orange": {
+   "hex": "#ff8c42",
+   "fem": "orange"
+  },
+  "violet": {
+   "hex": "#9b5de5",
+   "fem": "violette"
+  },
+  "rose": {
+   "hex": "#ff70a6",
+   "fem": "rose"
+  }
+ },
+ "formes": {
+  "rond": {
+   "nom": "le rond",
+   "seul": "le seul rond",
+   "f": false
+  },
+  "carre": {
+   "nom": "le carré",
+   "seul": "le seul carré",
+   "f": false
+  },
+  "triangle": {
+   "nom": "le triangle",
+   "seul": "le seul triangle",
+   "f": false
+  },
+  "rectangle": {
+   "nom": "le rectangle",
+   "seul": "le seul rectangle",
+   "f": false
+  },
+  "etoile": {
+   "nom": "l’étoile",
+   "seul": "la seule étoile",
+   "f": true
+  }
+ },
+ "saisons": {
+  "hiver": "en hiver",
+  "printemps": "au printemps",
+  "ete": "en été",
+  "automne": "en automne"
  },
  "competences": [
-  {"id": "denombrer_5", "nom": "Dénombrer jusqu'à 5", "niveau": 1, "gabarit": "toucher", "type": "compter", "min": 1, "max": 5, "choix": "de", "nbChoix": 3, "choses": ["poisson", "canard", "grenouille"]},
-  {"id": "constellations", "nom": "Reconnaître le dé", "niveau": 1, "gabarit": "toucher", "type": "de", "min": 1, "max": 6, "nbChoix": 3, "choses": ["poisson", "canard"]},
-  {"id": "remplir_5", "nom": "Mettre jusqu'à 5 objets", "niveau": 1, "gabarit": "glisser", "type": "remplir", "min": 1, "max": 5, "choses": ["pomme", "poisson"]},
-  {"id": "compter_10", "nom": "Compter jusqu'à 10", "niveau": 2, "gabarit": "toucher", "type": "compter", "min": 4, "max": 10, "choix": "chiffre", "nbChoix": 4, "choses": ["poisson", "canard", "grenouille", "pomme"]},
-  {"id": "comparer", "nom": "Comparer (plus / moins)", "niveau": 2, "gabarit": "toucher", "type": "comparer", "min": 1, "max": 9, "choses": ["pomme", "poisson"]},
-  {"id": "completer_5", "nom": "Compléter à 5", "niveau": 2, "gabarit": "glisser", "type": "completer", "cible": 5, "choses": ["pomme", "poisson"]},
-  {"id": "remplir_10", "nom": "Mettre jusqu'à 10 objets", "niveau": 2, "gabarit": "glisser", "type": "remplir", "min": 5, "max": 10, "choses": ["pomme", "poisson"]}
+  {
+   "id": "denombrer_5",
+   "nom": "Dénombrer jusqu'à 5",
+   "niveau": 1,
+   "gabarit": "toucher",
+   "type": "compter",
+   "min": 1,
+   "max": 5,
+   "choix": "de",
+   "nbChoix": 3,
+   "choses": [
+    "poisson",
+    "canard",
+    "grenouille"
+   ],
+   "monde": "riviere"
+  },
+  {
+   "id": "constellations",
+   "nom": "Reconnaître le dé",
+   "niveau": 1,
+   "gabarit": "toucher",
+   "type": "de",
+   "min": 1,
+   "max": 6,
+   "nbChoix": 3,
+   "choses": [
+    "poisson",
+    "canard"
+   ],
+   "monde": "riviere"
+  },
+  {
+   "id": "remplir_5",
+   "nom": "Mettre jusqu'à 5 objets",
+   "niveau": 1,
+   "gabarit": "glisser",
+   "type": "remplir",
+   "min": 1,
+   "max": 5,
+   "choses": [
+    "pomme",
+    "poisson"
+   ],
+   "monde": "riviere"
+  },
+  {
+   "id": "compter_10",
+   "nom": "Compter jusqu'à 10",
+   "niveau": 2,
+   "gabarit": "toucher",
+   "type": "compter",
+   "min": 4,
+   "max": 10,
+   "choix": "chiffre",
+   "nbChoix": 4,
+   "choses": [
+    "poisson",
+    "canard",
+    "grenouille",
+    "pomme"
+   ],
+   "monde": "riviere"
+  },
+  {
+   "id": "comparer",
+   "nom": "Comparer (plus / moins)",
+   "niveau": 2,
+   "gabarit": "toucher",
+   "type": "comparer",
+   "min": 1,
+   "max": 9,
+   "choses": [
+    "pomme",
+    "poisson"
+   ],
+   "monde": "riviere"
+  },
+  {
+   "id": "completer_5",
+   "nom": "Compléter à 5",
+   "niveau": 2,
+   "gabarit": "glisser",
+   "type": "completer",
+   "cible": 5,
+   "choses": [
+    "pomme",
+    "poisson"
+   ],
+   "monde": "riviere"
+  },
+  {
+   "id": "remplir_10",
+   "nom": "Mettre jusqu'à 10 objets",
+   "niveau": 2,
+   "gabarit": "glisser",
+   "type": "remplir",
+   "min": 5,
+   "max": 10,
+   "choses": [
+    "pomme",
+    "poisson"
+   ],
+   "monde": "riviere"
+  },
+  {
+   "id": "suite_ab",
+   "monde": "logique",
+   "nom": "Suites AB",
+   "niveau": 1,
+   "gabarit": "toucher",
+   "type": "suite",
+   "motif": 2,
+   "nbChoix": 3
+  },
+  {
+   "id": "intrus_objets",
+   "monde": "logique",
+   "nom": "Trouver l'intrus",
+   "niveau": 1,
+   "gabarit": "toucher",
+   "type": "intrus"
+  },
+  {
+   "id": "suite_abc",
+   "monde": "logique",
+   "nom": "Suites ABC",
+   "niveau": 2,
+   "gabarit": "toucher",
+   "type": "suite",
+   "motif": 3,
+   "nbChoix": 4
+  },
+  {
+   "id": "intrus_formes",
+   "monde": "logique",
+   "nom": "Intrus de forme",
+   "niveau": 2,
+   "gabarit": "toucher",
+   "type": "intrusForme"
+  },
+  {
+   "id": "couleurs",
+   "monde": "jardin",
+   "nom": "Couleurs",
+   "niveau": 1,
+   "gabarit": "toucher",
+   "type": "couleur",
+   "nbChoix": 3
+  },
+  {
+   "id": "formes",
+   "monde": "jardin",
+   "nom": "Formes",
+   "niveau": 1,
+   "gabarit": "toucher",
+   "type": "forme",
+   "nbChoix": 3
+  },
+  {
+   "id": "positions",
+   "monde": "jardin",
+   "nom": "Sur / sous",
+   "niveau": 1,
+   "gabarit": "toucher",
+   "type": "position"
+  },
+  {
+   "id": "saisons",
+   "monde": "jardin",
+   "nom": "Saisons",
+   "niveau": 2,
+   "gabarit": "toucher",
+   "type": "saison"
+  },
+  {
+   "id": "gauche_droite",
+   "monde": "jardin",
+   "nom": "Gauche / droite",
+   "niveau": 2,
+   "gabarit": "toucher",
+   "type": "cote"
+  },
+  {
+   "id": "paysages",
+   "monde": "voyage",
+   "nom": "Reconnaître les paysages",
+   "niveau": 1,
+   "gabarit": "toucher",
+   "type": "paysage",
+   "nbChoix": 3
+  },
+  {
+   "id": "milieux",
+   "monde": "voyage",
+   "nom": "Où vivent les animaux",
+   "niveau": 1,
+   "gabarit": "toucher",
+   "type": "milieu",
+   "nbChoix": 3
+  },
+  {
+   "id": "carte",
+   "monde": "voyage",
+   "nom": "Lire une carte",
+   "niveau": 2,
+   "gabarit": "toucher",
+   "type": "carte"
+  },
+  {
+   "id": "milieux_4",
+   "monde": "voyage",
+   "nom": "Où vivent les animaux (4 choix)",
+   "niveau": 2,
+   "gabarit": "toucher",
+   "type": "milieu",
+   "nbChoix": 4
+  }
  ],
- "rares": {"riviere": ["chapeau_pecheur", "medaille"]},
  "objets": [
-  {"id": "casquette", "nom": "une casquette", "poss": "ma casquette", "emplacement": "tete", "rarete": "commun", "vb": "40 8 145 70", "svg": "<path d='M118 62 Q158 52 178 67 Q150 76 118 71Z' fill='#b3202d'/><path d='M50 68 Q50 22 100 20 Q150 22 150 68 Q100 54 50 68Z' fill='#e63946'/><path d='M70 31 Q100 23 130 31' stroke='#fff' stroke-width='4' fill='none' opacity='.5'/><circle cx='100' cy='21' r='5' fill='#b3202d'/>"},
-  {"id": "bonnet", "nom": "un bonnet", "poss": "mon bonnet", "emplacement": "tete", "rarete": "commun", "vb": "40 -4 124 84", "svg": "<path d='M50 70 Q50 16 100 14 Q150 16 150 70Z' fill='#2a9d8f'/><path d='M70 28 L72 64 M88 18 L89 62 M112 18 L111 62 M130 28 L128 64' stroke='#7fd6c9' stroke-width='5'/><path d='M46 60 Q100 48 154 60 L154 76 Q100 64 46 76Z' fill='#fff'/><circle cx='100' cy='12' r='12' fill='#fff'/>"},
-  {"id": "lunettes", "nom": "des lunettes rondes", "poss": "mes lunettes", "emplacement": "yeux", "rarete": "commun", "vb": "42 58 116 40", "svg": "<g fill='#cdeaff' fill-opacity='.45' stroke='#1d3557' stroke-width='4'><circle cx='80' cy='78' r='15'/><circle cx='120' cy='78' r='15'/></g><path d='M95 76 Q100 70 105 76 M65 75 L48 69 M135 75 L152 69' stroke='#1d3557' stroke-width='4' fill='none' stroke-linecap='round'/>"},
-  {"id": "echarpe", "nom": "une écharpe", "poss": "mon écharpe", "emplacement": "cou", "rarete": "commun", "vb": "44 116 112 84", "svg": "<path d='M52 122 Q100 152 148 122 L150 140 Q100 170 50 140Z' fill='#ffc531'/><path d='M120 146 L136 192 L116 195 L108 150Z' fill='#ffb000'/><path d='M60 134 Q100 158 140 134' stroke='#e63946' stroke-width='5' fill='none'/><path d='M121 166 L131 163 M125 179 L135 176' stroke='#e63946' stroke-width='5'/>"},
-  {"id": "noeud", "nom": "un nœud papillon", "poss": "mon nœud papillon", "emplacement": "cou", "rarete": "commun", "vb": "70 124 60 40", "svg": "<path d='M100 144 L78 132 L78 156Z M100 144 L122 132 L122 156Z' fill='#9b5de5' stroke='#6a2fbf' stroke-width='3' stroke-linejoin='round'/><circle cx='100' cy='144' r='7' fill='#6a2fbf'/>"},
-  {"id": "cape", "nom": "une cape de super-héros", "poss": "ma cape de super-héros", "emplacement": "corps", "rarete": "commun", "vb": "26 122 148 136", "dos": "<path d='M62 130 Q100 142 138 130 L168 242 Q100 256 32 242Z' fill='#e63946'/>", "svg": "<path d='M60 128 Q100 146 140 128 L136 142 Q100 158 64 142Z' fill='#b3202d'/>"},
-  {"id": "ballon", "nom": "un ballon", "poss": "mon ballon", "emplacement": "main", "rarete": "commun", "vb": "140 16 66 184", "svg": "<path d='M166 194 Q186 140 178 78' stroke='#5b6b7a' stroke-width='2.5' fill='none'/><ellipse cx='178' cy='50' rx='22' ry='28' fill='#ff7a59'/><path d='M174 78 L182 78 L178 72Z' fill='#e85a3a'/><ellipse cx='170' cy='40' rx='6' ry='9' fill='#fff' opacity='.45'/>"},
-  {"id": "chapeau_pecheur", "nom": "le chapeau de pêcheur de la rivière", "poss": "mon chapeau de pêcheur", "emplacement": "tete", "rarete": "rare", "vb": "32 12 136 64", "svg": "<ellipse cx='100' cy='60' rx='64' ry='13' fill='#2f6fe0'/><path d='M64 60 Q66 20 100 20 Q134 20 136 60Z' fill='#3a86ff'/><path d='M65 50 Q100 43 135 50 L136 59 Q100 52 64 59Z' fill='#1d4ed8'/><ellipse cx='114' cy='34' rx='9' ry='5' fill='#ff8c42'/><path d='M122 34 L130 29 L130 39Z' fill='#ff8c42'/>"},
-  {"id": "medaille", "nom": "la médaille de la rivière", "poss": "ma médaille", "emplacement": "cou", "rarete": "rare", "vb": "78 124 44 66", "svg": "<path d='M84 128 L96 168 L104 168 L116 128 L107 128 L100 152 L93 128Z' fill='#3a86ff'/><circle cx='100' cy='174' r='14' fill='#ffc531' stroke='#e0a400' stroke-width='3'/><path d='M100 165 L103 171 L109 172 L104.5 176 L106 182 L100 179 L94 182 L95.5 176 L91 172 L97 171Z' fill='#fff8d6'/>"}
+  {
+   "id": "casquette",
+   "nom": "une casquette",
+   "poss": "ma casquette",
+   "emplacement": "tete",
+   "rarete": "commun",
+   "vb": "40 8 145 70",
+   "svg": "<path d='M118 62 Q158 52 178 67 Q150 76 118 71Z' fill='#b3202d'/><path d='M50 68 Q50 22 100 20 Q150 22 150 68 Q100 54 50 68Z' fill='#e63946'/><path d='M70 31 Q100 23 130 31' stroke='#fff' stroke-width='4' fill='none' opacity='.5'/><circle cx='100' cy='21' r='5' fill='#b3202d'/>"
+  },
+  {
+   "id": "bonnet",
+   "nom": "un bonnet",
+   "poss": "mon bonnet",
+   "emplacement": "tete",
+   "rarete": "commun",
+   "vb": "40 -4 124 84",
+   "svg": "<path d='M50 70 Q50 16 100 14 Q150 16 150 70Z' fill='#2a9d8f'/><path d='M70 28 L72 64 M88 18 L89 62 M112 18 L111 62 M130 28 L128 64' stroke='#7fd6c9' stroke-width='5'/><path d='M46 60 Q100 48 154 60 L154 76 Q100 64 46 76Z' fill='#fff'/><circle cx='100' cy='12' r='12' fill='#fff'/>"
+  },
+  {
+   "id": "lunettes",
+   "nom": "des lunettes rondes",
+   "poss": "mes lunettes",
+   "emplacement": "yeux",
+   "rarete": "commun",
+   "vb": "42 58 116 40",
+   "svg": "<g fill='#cdeaff' fill-opacity='.45' stroke='#1d3557' stroke-width='4'><circle cx='80' cy='78' r='15'/><circle cx='120' cy='78' r='15'/></g><path d='M95 76 Q100 70 105 76 M65 75 L48 69 M135 75 L152 69' stroke='#1d3557' stroke-width='4' fill='none' stroke-linecap='round'/>"
+  },
+  {
+   "id": "echarpe",
+   "nom": "une écharpe",
+   "poss": "mon écharpe",
+   "emplacement": "cou",
+   "rarete": "commun",
+   "vb": "44 116 112 84",
+   "svg": "<path d='M52 122 Q100 152 148 122 L150 140 Q100 170 50 140Z' fill='#ffc531'/><path d='M120 146 L136 192 L116 195 L108 150Z' fill='#ffb000'/><path d='M60 134 Q100 158 140 134' stroke='#e63946' stroke-width='5' fill='none'/><path d='M121 166 L131 163 M125 179 L135 176' stroke='#e63946' stroke-width='5'/>"
+  },
+  {
+   "id": "noeud",
+   "nom": "un nœud papillon",
+   "poss": "mon nœud papillon",
+   "emplacement": "cou",
+   "rarete": "commun",
+   "vb": "70 124 60 40",
+   "svg": "<path d='M100 144 L78 132 L78 156Z M100 144 L122 132 L122 156Z' fill='#9b5de5' stroke='#6a2fbf' stroke-width='3' stroke-linejoin='round'/><circle cx='100' cy='144' r='7' fill='#6a2fbf'/>"
+  },
+  {
+   "id": "cape",
+   "nom": "une cape de super-héros",
+   "poss": "ma cape de super-héros",
+   "emplacement": "corps",
+   "rarete": "commun",
+   "vb": "26 122 148 136",
+   "dos": "<path d='M62 130 Q100 142 138 130 L168 242 Q100 256 32 242Z' fill='#e63946'/>",
+   "svg": "<path d='M60 128 Q100 146 140 128 L136 142 Q100 158 64 142Z' fill='#b3202d'/>"
+  },
+  {
+   "id": "ballon",
+   "nom": "un ballon",
+   "poss": "mon ballon",
+   "emplacement": "main",
+   "rarete": "commun",
+   "vb": "140 16 66 184",
+   "svg": "<path d='M166 194 Q186 140 178 78' stroke='#5b6b7a' stroke-width='2.5' fill='none'/><ellipse cx='178' cy='50' rx='22' ry='28' fill='#ff7a59'/><path d='M174 78 L182 78 L178 72Z' fill='#e85a3a'/><ellipse cx='170' cy='40' rx='6' ry='9' fill='#fff' opacity='.45'/>"
+  },
+  {
+   "id": "lunettes_soleil",
+   "nom": "des lunettes de soleil",
+   "poss": "mes lunettes de soleil",
+   "emplacement": "yeux",
+   "rarete": "commun",
+   "vb": "44 60 112 34",
+   "svg": "<g fill='#1d3557'><rect x='64' y='68' width='32' height='20' rx='9'/><rect x='104' y='68' width='32' height='20' rx='9'/></g><path d='M96 74 Q100 70 104 74 M64 72 L48 68 M136 72 L152 68' stroke='#1d3557' stroke-width='4' fill='none' stroke-linecap='round'/><path d='M70 73 L80 73 M110 73 L120 73' stroke='#fff' stroke-width='3' opacity='.6' stroke-linecap='round'/>"
+  },
+  {
+   "id": "mariniere",
+   "nom": "une marinière",
+   "poss": "ma marinière",
+   "emplacement": "corps",
+   "rarete": "commun",
+   "vb": "44 126 112 100",
+   "svg": "<path d='M58 140 Q100 128 142 140 L152 208 Q100 226 48 208Z' fill='#fff'/><path d='M56 156 H144 M53 172 H147 M51 188 H149 M50 204 H150' stroke='#1d4ed8' stroke-width='6'/>"
+  },
+  {
+   "id": "chapeau_pecheur",
+   "nom": "le chapeau de pêcheur de la rivière",
+   "poss": "mon chapeau de pêcheur",
+   "emplacement": "tete",
+   "rarete": "rare",
+   "vb": "32 12 136 64",
+   "svg": "<ellipse cx='100' cy='60' rx='64' ry='13' fill='#2f6fe0'/><path d='M64 60 Q66 20 100 20 Q134 20 136 60Z' fill='#3a86ff'/><path d='M65 50 Q100 43 135 50 L136 59 Q100 52 64 59Z' fill='#1d4ed8'/><ellipse cx='114' cy='34' rx='9' ry='5' fill='#ff8c42'/><path d='M122 34 L130 29 L130 39Z' fill='#ff8c42'/>"
+  },
+  {
+   "id": "medaille",
+   "nom": "la médaille de la rivière",
+   "poss": "ma médaille",
+   "emplacement": "cou",
+   "rarete": "rare",
+   "vb": "78 124 44 66",
+   "svg": "<path d='M84 128 L96 168 L104 168 L116 128 L107 128 L100 152 L93 128Z' fill='#3a86ff'/><circle cx='100' cy='174' r='14' fill='#ffc531' stroke='#e0a400' stroke-width='3'/><path d='M100 165 L103 171 L109 172 L104.5 176 L106 182 L100 179 L94 182 L95.5 176 L91 172 L97 171Z' fill='#fff8d6'/>"
+  },
+  {
+   "id": "chapeau_magicien",
+   "nom": "le chapeau de magicien de la montagne",
+   "poss": "mon chapeau de magicien",
+   "emplacement": "tete",
+   "rarete": "rare",
+   "vb": "44 -12 112 84",
+   "svg": "<path d='M62 60 L104 -8 L138 60Z' fill='#6a4bc4'/><ellipse cx='100' cy='60' rx='52' ry='11' fill='#5a3bb0'/><g fill='#ffd23f'><path d='M100 22 l3 6 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1z'/><circle cx='86' cy='44' r='3'/><circle cx='116' cy='40' r='2.5'/><circle cx='104' cy='6' r='2'/></g>"
+  },
+  {
+   "id": "baguette",
+   "nom": "la baguette magique de la montagne",
+   "poss": "ma baguette magique",
+   "emplacement": "main",
+   "rarete": "rare",
+   "vb": "160 96 56 104",
+   "svg": "<path d='M166 194 L190 128' stroke='#3b2314' stroke-width='5' stroke-linecap='round'/><path d='M191 104 L196 116 L209 117 L199 125 L202 138 L191 131 L180 138 L183 125 L173 117 L186 116Z' fill='#ffd23f' stroke='#e0a400' stroke-width='2'/><g fill='#ffd23f'><circle cx='176' cy='104' r='2.5'/><circle cx='206' cy='100' r='2'/><circle cx='210' cy='140' r='2'/></g>"
+  },
+  {
+   "id": "couronne_fleurs",
+   "nom": "la couronne de fleurs du jardin",
+   "poss": "ma couronne de fleurs",
+   "emplacement": "tete",
+   "rarete": "rare",
+   "vb": "44 26 112 40",
+   "svg": "<path d='M54 56 Q100 18 146 56' stroke='#3f9e4a' stroke-width='6' fill='none'/><circle cx='56' cy='54' r='8' fill='#ff70a6'/><circle cx='70' cy='45' r='8' fill='#fff'/><circle cx='85' cy='39' r='8' fill='#ffd23f'/><circle cx='100' cy='37' r='9' fill='#ff70a6'/><circle cx='115' cy='39' r='8' fill='#fff'/><circle cx='130' cy='45' r='8' fill='#ffd23f'/><circle cx='144' cy='54' r='8' fill='#ff70a6'/><g fill='#e0a400'><circle cx='56' cy='54' r='3'/><circle cx='70' cy='45' r='3'/><circle cx='85' cy='39' r='3'/><circle cx='100' cy='37' r='3.5'/><circle cx='115' cy='39' r='3'/><circle cx='130' cy='45' r='3'/><circle cx='144' cy='54' r='3'/></g>"
+  },
+  {
+   "id": "tournesol",
+   "nom": "le tournesol du jardin",
+   "poss": "mon tournesol",
+   "emplacement": "main",
+   "rarete": "rare",
+   "vb": "152 78 62 122",
+   "svg": "<path d='M166 194 Q176 160 182 120' stroke='#3f9e4a' stroke-width='5' fill='none'/><path d='M176 164 Q190 156 198 164 Q186 172 176 164Z' fill='#3f9e4a'/><g fill='#ffd23f'><ellipse cx='184' cy='94' rx='6' ry='14'/><ellipse cx='184' cy='122' rx='6' ry='14'/><ellipse cx='170' cy='108' rx='14' ry='6'/><ellipse cx='198' cy='108' rx='14' ry='6'/><ellipse cx='174' cy='98' rx='6' ry='13' transform='rotate(-45 174 98)'/><ellipse cx='194' cy='98' rx='6' ry='13' transform='rotate(45 194 98)'/><ellipse cx='174' cy='118' rx='6' ry='13' transform='rotate(45 174 118)'/><ellipse cx='194' cy='118' rx='6' ry='13' transform='rotate(-45 194 118)'/></g><circle cx='184' cy='108' r='10' fill='#8f5826'/>"
+  },
+  {
+   "id": "jumelles",
+   "nom": "les jumelles d’explorateur",
+   "poss": "mes jumelles d’explorateur",
+   "emplacement": "cou",
+   "rarete": "rare",
+   "vb": "74 126 52 50",
+   "svg": "<path d='M78 128 Q84 146 90 148 M122 128 Q116 146 110 148' stroke='#3b2314' stroke-width='3' fill='none'/><g fill='#2d3a2e'><rect x='82' y='146' width='16' height='24' rx='5'/><rect x='102' y='146' width='16' height='24' rx='5'/><rect x='94' y='152' width='12' height='8'/></g><g fill='#8fd0f7'><circle cx='90' cy='168' r='5'/><circle cx='110' cy='168' r='5'/></g>"
+  },
+  {
+   "id": "globe",
+   "nom": "le globe du Tour du Monde",
+   "poss": "mon globe",
+   "emplacement": "main",
+   "rarete": "rare",
+   "vb": "146 136 54 64",
+   "svg": "<path d='M168 196 L168 184' stroke='#8f5826' stroke-width='5'/><path d='M152 182 Q172 196 192 182' stroke='#ffc531' stroke-width='4' fill='none'/><circle cx='172' cy='162' r='22' fill='#3a86ff'/><path d='M160 150 Q170 144 176 152 Q172 160 162 158Z M174 166 Q186 160 190 170 Q182 180 176 176Z M156 168 Q162 166 164 172 Q158 176 156 172Z' fill='#38b000'/><ellipse cx='164' cy='152' rx='5' ry='8' fill='#fff' opacity='.35'/>"
+  }
  ]
 }
 </script>
@@ -326,6 +903,8 @@ function migrate(o){const f=fresh();for(const k in f)if(o[k]==null)o[k]=f[k];o.s
 let S=fresh();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const load=()=>{try{const t=localStorage.getItem(KEY);if(t)return migrate(JSON.parse(t))}catch(e){}return fresh()};
+const etat=id=>S.mondes[id]||(S.mondes[id]={niveau:1,series:[]});
+const mdef=id=>C.mondes.find(m=>m.id===id)||{};
 const skill=id=>S.competences[id]||(S.competences[id]={niveau:SK[id].niveau,maitrise:50,derniere:''});
 const maitrise=(id,d)=>{const s=skill(id);s.maitrise=Math.max(0,Math.min(100,s.maitrise+d))};
 function jour(){if(S.jour.date!==today())S.jour={date:today(),secondes:0,dodo:false,bonus:0};return S.jour}
@@ -362,10 +941,49 @@ const de=n=>`<svg class="de" viewBox="0 0 100 100" aria-hidden="true"><rect x="5
 const chose=(t,cls='')=>`<svg class="th ${cls}" viewBox="0 0 100 100" style="--r:${rnd(-12,12)}deg" aria-hidden="true"><use href="#t-${t}"/></svg>`;
 function tas(n,t){const c=n<=3?n:n===4?2:n<=6?3:n<=8?4:5;return `<div class="things" style="--c:${c};grid-template-columns:repeat(${c},minmax(0,1fr))">${Array.from({length:n},()=>chose(t)).join('')}</div>`}
 const apercu=o=>`<svg viewBox="${o.vb}" aria-hidden="true">${o.dos||''}${o.svg}</svg>`;
-const ILES=[{id:'lettres',nom:'Forêt des Lettres',sol:'#7ccf6a',deco:'<g fill="#7a4a22"><rect x="56" y="72" width="8" height="22"/><rect x="96" y="62" width="8" height="28"/><rect x="136" y="72" width="8" height="22"/></g><g fill="#2f8f4e"><path d="M40 80 L60 34 L80 80Z"/><path d="M78 72 L100 18 L122 72Z"/><path d="M120 80 L140 34 L160 80Z"/></g>'},
- {id:'riviere',nom:'Rivière des Nombres',sol:'#9fdc7e',deco:'<path d="M30 96 Q70 70 100 90 T170 80" stroke="#3d9be0" stroke-width="16" fill="none" stroke-linecap="round"/><g transform="translate(86 58) scale(.32)"><use href="#t-poisson"/></g><g transform="translate(130 46) scale(.28)"><use href="#t-canard"/></g>'},
- {id:'logique',nom:'Montagne Logique',sol:'#c9b6f2',deco:'<path d="M46 96 L84 26 L122 96Z" fill="#7b5cd6"/><path d="M96 96 L132 40 L168 96Z" fill="#9a7fe8"/><path d="M84 26 L74 44 L84 40 L94 44Z M132 40 L124 54 L132 50 L140 54Z" fill="#fff"/>'},
- {id:'jardin',nom:'Jardin Découverte',sol:'#cde77a',deco:'<g stroke="#3f8f3a" stroke-width="4"><path d="M60 92 V62 M100 92 V52 M140 92 V62"/></g><g fill="#ffc531"><circle cx="60" cy="58" r="12"/><circle cx="140" cy="58" r="12"/></g><circle cx="100" cy="46" r="14" fill="#ff7aa8"/><g fill="#fff"><circle cx="60" cy="58" r="5"/><circle cx="100" cy="46" r="6"/><circle cx="140" cy="58" r="5"/></g>'}];
+const DECO={lettres:{sol:'#7ccf6a',deco:'<g fill="#7a4a22"><rect x="56" y="72" width="8" height="22"/><rect x="96" y="62" width="8" height="28"/><rect x="136" y="72" width="8" height="22"/></g><g fill="#2f8f4e"><path d="M40 80 L60 34 L80 80Z"/><path d="M78 72 L100 18 L122 72Z"/><path d="M120 80 L140 34 L160 80Z"/></g>'},
+ riviere:{sol:'#9fdc7e',deco:'<path d="M30 96 Q70 70 100 90 T170 80" stroke="#3d9be0" stroke-width="16" fill="none" stroke-linecap="round"/><g transform="translate(86 58) scale(.32)"><use href="#t-poisson"/></g><g transform="translate(130 46) scale(.28)"><use href="#t-canard"/></g>'},
+ logique:{sol:'#c9b6f2',deco:'<path d="M46 96 L84 26 L122 96Z" fill="#7b5cd6"/><path d="M96 96 L132 40 L168 96Z" fill="#9a7fe8"/><path d="M84 26 L74 44 L84 40 L94 44Z M132 40 L124 54 L132 50 L140 54Z" fill="#fff"/>'},
+ jardin:{sol:'#cde77a',deco:'<g stroke="#3f8f3a" stroke-width="4"><path d="M60 92 V62 M100 92 V52 M140 92 V62"/></g><g fill="#ffc531"><circle cx="60" cy="58" r="12"/><circle cx="140" cy="58" r="12"/></g><circle cx="100" cy="46" r="14" fill="#ff7aa8"/><g fill="#fff"><circle cx="60" cy="58" r="5"/><circle cx="100" cy="46" r="6"/><circle cx="140" cy="58" r="5"/></g>'},
+ voyage:{sol:'#f9c98a',deco:'<path d="M66 98 Q60 74 72 50" stroke="#8f5826" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#3f9e4a"><path d="M72 50 Q56 40 42 50 Q58 44 72 52Z"/><path d="M72 50 Q86 36 102 44 Q86 42 72 52Z"/><path d="M72 50 Q66 32 52 30 Q66 38 72 52Z"/><path d="M72 50 Q82 30 96 30 Q80 38 72 52Z"/></g><circle cx="130" cy="58" r="20" fill="#3a86ff"/><path d="M118 50 Q128 44 134 52 Q130 60 120 58Z M132 64 Q144 58 148 68 Q140 76 134 72Z" fill="#38b000"/><path d="M130 78 V92 M118 94 H142" stroke="#8f5826" stroke-width="4"/>'}};
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const FORME={rond:h=>`<circle cx="50" cy="50" r="36" fill="${h}"/>`,carre:h=>`<rect x="16" y="16" width="68" height="68" rx="6" fill="${h}"/>`,triangle:h=>`<path d="M50 14 L88 84 L12 84Z" fill="${h}" stroke="${h}" stroke-width="6" stroke-linejoin="round"/>`,rectangle:h=>`<rect x="6" y="28" width="88" height="44" rx="6" fill="${h}"/>`,etoile:h=>`<path d="M50 8 L61 37 L92 38 L67 57 L76 88 L50 70 L24 88 L33 57 L8 38 L39 37Z" fill="${h}" stroke="${h}" stroke-width="4" stroke-linejoin="round"/>`};
+const forme=(f,c)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${FORME[f](C.couleurs[c].hex)}</svg>`;
+const nomFC=(f,c)=>`${C.formes[f].nom} ${C.formes[f].f?C.couleurs[c].fem:c}`;
+const ballon=c=>{const h=C.couleurs[c].hex;return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 72 Q44 84 52 98" stroke="#5b6b7a" stroke-width="2.5" fill="none"/><ellipse cx="50" cy="40" rx="26" ry="31" fill="${h}"/><path d="M45 73 L55 73 L50 67Z" fill="${h}"/><ellipse cx="41" cy="28" rx="6" ry="10" fill="#fff" opacity=".45"/></svg>`};
+const position=p=>`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="92" width="92" height="4" rx="2" fill="#d9c7a0"/><rect x="20" y="60" width="7" height="32" fill="#9c6230"/><rect x="73" y="60" width="7" height="32" fill="#9c6230"/><rect x="12" y="52" width="76" height="9" rx="3" fill="#b8773d"/><circle cx="50" cy="${p==='sur'?38:77}" r="13" fill="#e63946"/><circle cx="45" cy="${p==='sur'?33:72}" r="4" fill="#fff" opacity=".5"/></svg>`;
+const ARBRE={hiver:{ciel:'#dfeefe',sol:'#fff',x:'<path d="M50 60 L36 40 M50 58 L64 38 M50 52 L50 28 M43 48 L31 44 M58 46 L70 42" stroke="#8f5826" stroke-width="4" stroke-linecap="round"/><g fill="#fff" stroke="#b8d4ee"><circle cx="20" cy="20" r="3"/><circle cx="78" cy="16" r="3"/><circle cx="66" cy="30" r="2.5"/><circle cx="30" cy="40" r="2.5"/><circle cx="84" cy="50" r="3"/></g>'},
+ printemps:{ciel:'#e8f9ff',sol:'#9be07a',x:'<g fill="#a8e68a"><circle cx="50" cy="40" r="22"/><circle cx="35" cy="50" r="14"/><circle cx="65" cy="50" r="14"/></g><g fill="#ff9ec4"><circle cx="42" cy="34" r="4"/><circle cx="58" cy="30" r="4"/><circle cx="50" cy="46" r="4"/><circle cx="32" cy="50" r="4"/><circle cx="66" cy="50" r="4"/><circle cx="62" cy="40" r="3"/></g>'},
+ ete:{ciel:'#cfeeff',sol:'#7ccf6a',x:'<circle cx="86" cy="14" r="9" fill="#ffd23f"/><g fill="#2f9e44"><circle cx="50" cy="40" r="22"/><circle cx="35" cy="50" r="14"/><circle cx="65" cy="50" r="14"/></g><g fill="#e63946"><circle cx="42" cy="36" r="4"/><circle cx="58" cy="44" r="4"/><circle cx="36" cy="52" r="4"/><circle cx="64" cy="54" r="4"/></g>'},
+ automne:{ciel:'#fbe9d3',sol:'#c9d77a',x:'<g fill="#ff8c42"><circle cx="50" cy="40" r="22"/><circle cx="35" cy="50" r="13"/></g><circle cx="65" cy="50" r="13" fill="#e9a23b"/><g fill="#e85d2a"><ellipse cx="24" cy="72" rx="4" ry="2.5"/><ellipse cx="78" cy="66" rx="4" ry="2.5" transform="rotate(30 78 66)"/><ellipse cx="70" cy="90" rx="5" ry="2.5"/><ellipse cx="30" cy="92" rx="5" ry="2.5"/></g>'}};
+const arbre=k=>{const a=ARBRE[k];return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${a.ciel}"/><rect y="84" width="100" height="16" fill="${a.sol}"/><path d="M46 88 L47 56 L53 56 L54 88Z" fill="#8f5826"/>${a.x}</svg>`};
+const imm=(x,y,w,h,c)=>{let r=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;for(let j=y+6;j<y+h-8;j+=12)for(let i=x+5;i<x+w-6;i+=10)r+=`<rect x="${i}" y="${j}" width="5" height="6" fill="#fff" opacity=".85"/>`;return r};
+const arbres=()=>[[10,52],[30,40],[52,48],[74,36],[96,46],[118,38],[140,50]].map(([x,y],i)=>`<rect x="${x+8}" y="${y+30}" width="5" height="16" fill="#7a4a22"/><path d="M${x} ${y+34} L${x+10} ${y} L${x+21} ${y+34}Z" fill="${i%2?'#2f8f4e':'#3fa75a'}"/>`).join('');
+const PAY={mer:'<rect width="160" height="100" fill="#cdeeff"/><circle cx="132" cy="20" r="11" fill="#ffd23f"/><rect y="52" width="160" height="48" fill="#3d9be0"/><path d="M0 64 Q10 60 20 64 T40 64 T60 64 T80 64 T100 64 T120 64 T140 64 T160 64 M0 82 Q10 78 20 82 T40 82 T60 82 T80 82 T100 82 T120 82 T140 82 T160 82" stroke="#fff" stroke-width="2.5" fill="none" opacity=".6"/><path d="M48 50 L84 50 L78 58 L54 58Z" fill="#b8773d"/><path d="M67 48 L67 16 L88 46Z" fill="#fff"/><path d="M64 48 L64 24 L50 46Z" fill="#ff8a3d"/>',
+ montagne:'<rect width="160" height="100" fill="#dff1ff"/><path d="M-4 92 L50 22 L104 92Z" fill="#8a7fb8"/><path d="M56 92 L112 10 L168 92Z" fill="#6f63a3"/><path d="M50 22 L40 35 L50 31 L60 35Z M112 10 L99 29 L112 24 L125 29Z" fill="#fff"/><rect y="86" width="160" height="14" fill="#7ccf6a"/>',
+ campagne:'<rect width="160" height="100" fill="#d9f2ff"/><ellipse cx="40" cy="82" rx="80" ry="30" fill="#9be07a"/><ellipse cx="130" cy="86" rx="70" ry="26" fill="#7ccf6a"/><path d="M70 100 L96 66 L160 66 L160 100Z" fill="#f6d365"/><path d="M84 100 L104 70 M104 100 L118 70 M124 100 L134 70 M144 100 L150 70" stroke="#e0b23c" stroke-width="3"/><rect x="18" y="48" width="34" height="26" fill="#e63946"/><path d="M14 50 L35 32 L56 50Z" fill="#9c2a33"/><rect x="30" y="60" width="10" height="14" fill="#fff"/><rect x="128" y="42" width="5" height="22" fill="#8f5826"/><circle cx="130" cy="38" r="12" fill="#3f9e4a"/>',
+ ville:'<rect width="160" height="100" fill="#e3f2ff"/>'+imm(6,40,26,50,'#ff8c42')+imm(36,20,28,70,'#3a86ff')+imm(68,46,24,44,'#e9b400')+imm(96,28,30,62,'#9b5de5')+imm(130,42,26,48,'#2f9e44')+'<rect y="90" width="160" height="10" fill="#6b7280"/><path d="M4 95 H156" stroke="#fff" stroke-width="2" stroke-dasharray="8 6"/>',
+ desert:'<rect width="160" height="100" fill="#fff3d6"/><circle cx="128" cy="22" r="13" fill="#ffb703"/><path d="M0 70 Q40 50 80 68 T160 62 V100 H0Z" fill="#f4c06a"/><path d="M0 86 Q50 70 100 84 T160 80 V100 H0Z" fill="#e9a948"/><g fill="#3f9e4a"><rect x="40" y="44" width="12" height="40" rx="6"/><rect x="30" y="50" width="8" height="18" rx="4"/><rect x="30" y="62" width="14" height="7" rx="3"/><rect x="54" y="46" width="8" height="18" rx="4"/><rect x="48" y="58" width="14" height="7" rx="3"/></g>',
+ banquise:'<rect width="160" height="100" fill="#e6f5ff"/><rect y="58" width="160" height="42" fill="#2b6fb0"/><path d="M96 60 L118 20 L132 34 L144 60Z" fill="#fff"/><path d="M118 20 L124 60 L144 60 L132 34Z" fill="#cde6f7"/><path d="M6 64 Q30 56 64 62 Q70 72 50 76 Q20 78 6 72Z M70 84 Q90 78 110 84 Q104 92 86 92 Q72 90 70 84Z" fill="#fff"/><g fill="#b8dcf5"><circle cx="20" cy="18" r="2.5"/><circle cx="50" cy="30" r="2"/><circle cx="80" cy="14" r="2.5"/><circle cx="150" cy="40" r="2"/></g>',
+ foret:'<rect width="160" height="100" fill="#dff6e4"/><rect y="84" width="160" height="16" fill="#5fae4e"/>'+arbres()};
+const pay=k=>`<svg viewBox="0 0 160 100" aria-hidden="true">${PAY[k]}</svg>`;
+const ANI={dauphin:'<path d="M0 82 Q12 76 25 82 T50 82 T75 82 T100 82 V100 H0Z" fill="#3d9be0"/><path d="M10 60 Q30 30 70 38 Q86 42 94 52 L80 54 Q70 56 60 60 Q40 70 10 60Z" fill="#6c8fb3"/><path d="M50 40 L58 22 L66 40Z" fill="#6c8fb3"/><path d="M14 58 L2 46 L6 62 L2 74Z" fill="#6c8fb3"/><path d="M32 58 Q50 64 70 54" stroke="#dbe7f3" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="78" cy="45" r="2.8" fill="#1d3557"/>',
+ manchot:'<ellipse cx="50" cy="93" rx="26" ry="4" fill="#0002"/><ellipse cx="27" cy="60" rx="6" ry="18" fill="#1d2b3a" transform="rotate(15 27 60)"/><ellipse cx="73" cy="60" rx="6" ry="18" fill="#1d2b3a" transform="rotate(-15 73 60)"/><ellipse cx="50" cy="56" rx="24" ry="34" fill="#1d2b3a"/><ellipse cx="50" cy="66" rx="16" ry="22" fill="#fff"/><circle cx="43" cy="36" r="4" fill="#fff"/><circle cx="57" cy="36" r="4" fill="#fff"/><circle cx="43.5" cy="36.5" r="2" fill="#1d2b3a"/><circle cx="56.5" cy="36.5" r="2" fill="#1d2b3a"/><path d="M45 42 L55 42 L50 50Z" fill="#ff8c42"/><ellipse cx="42" cy="90" rx="7" ry="3.5" fill="#ff8c42"/><ellipse cx="58" cy="90" rx="7" ry="3.5" fill="#ff8c42"/>',
+ chameau:'<g fill="#d9a35b"><rect x="22" y="60" width="7" height="30" rx="3"/><rect x="34" y="62" width="7" height="28" rx="3"/><rect x="54" y="62" width="7" height="28" rx="3"/><rect x="64" y="60" width="7" height="30" rx="3"/><ellipse cx="46" cy="56" rx="30" ry="15"/><ellipse cx="44" cy="42" rx="15" ry="13"/><path d="M70 52 Q80 44 80 26 L88 26 Q90 48 76 60Z"/><ellipse cx="88" cy="24" rx="10" ry="7"/></g><circle cx="90" cy="21" r="2" fill="#3b2314"/><path d="M16 54 Q8 60 10 70" stroke="#b57e3a" stroke-width="3" fill="none"/>',
+ vache:'<g fill="#fff" stroke="#3b2314" stroke-width="2.5"><rect x="20" y="62" width="8" height="28" rx="3"/><rect x="34" y="64" width="8" height="26" rx="3"/><rect x="50" y="64" width="8" height="26" rx="3"/><rect x="62" y="62" width="8" height="28" rx="3"/><rect x="14" y="40" width="58" height="30" rx="14"/><ellipse cx="80" cy="42" rx="13" ry="14"/></g><ellipse cx="34" cy="50" rx="8" ry="6" fill="#3b2314"/><ellipse cx="56" cy="58" rx="7" ry="5" fill="#3b2314"/><ellipse cx="84" cy="52" rx="9" ry="6" fill="#ffb3c1"/><circle cx="77" cy="38" r="2.2" fill="#3b2314"/><path d="M72 30 Q70 22 74 20 M88 30 Q90 22 86 20" stroke="#c9b27a" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M14 46 Q6 52 8 62" stroke="#3b2314" stroke-width="2.5" fill="none"/>',
+ ecureuil:'<path d="M30 80 Q6 70 14 40 Q20 18 40 26 Q30 40 40 56 Q44 70 30 80Z" fill="#c8641c"/><ellipse cx="54" cy="66" rx="18" ry="20" fill="#e07a2c"/><ellipse cx="56" cy="72" rx="10" ry="13" fill="#ffd9b0"/><circle cx="64" cy="40" r="13" fill="#e07a2c"/><path d="M58 30 L60 18 L67 28Z" fill="#e07a2c"/><circle cx="68" cy="38" r="2.4" fill="#3b2314"/><circle cx="76" cy="43" r="2" fill="#3b2314"/><ellipse cx="66" cy="62" rx="6" ry="5" fill="#8f5826"/><ellipse cx="46" cy="86" rx="8" ry="4" fill="#c8641c"/><ellipse cx="62" cy="86" rx="8" ry="4" fill="#c8641c"/>'};
+const ani=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${ANI[k]}</svg>`;
+const RG=(v,x)=>`<g class="rg" data-act="rep" data-v="${v}" aria-label="${C.lieux[v]}">${x}</g>`;
+const RIV='M240 62 Q210 90 216 118 Q220 150 168 146 Q128 142 92 160',ROU='M226 156 Q180 120 152 62';
+const carteSVG=()=>`<svg class="carte" viewBox="0 0 300 200" aria-label="Carte"><rect width="300" height="200" fill="#c7e9a4"/>`
+ +RG('mer','<path d="M0 0 H66 Q86 50 66 100 Q50 150 76 200 H0Z" fill="#4aa8e8"/><path d="M14 40 q6 -4 12 0 t12 0 M20 120 q6 -4 12 0 t12 0 M10 170 q6 -4 12 0 t12 0" stroke="#fff" stroke-width="2.5" fill="none"/>')
+ +RG('plage','<path d="M66 0 H88 Q108 50 88 100 Q72 150 98 200 H76 Q50 150 66 100 Q86 50 66 0Z" fill="#ffe2a0"/>')
+ +RG('foret',[[112,34],[128,24],[144,32],[120,50],[138,48],[156,44],[102,48],[150,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11" fill="#2f8f4e"/><circle cx="${x-3}" cy="${y-3}" r="4" fill="#4fb36a"/>`).join(''))
+ +RG('montagne','<path d="M196 62 L226 14 L256 62Z" fill="#8a7fb8"/><path d="M236 62 L262 22 L290 62Z" fill="#6f63a3"/><path d="M226 14 L219 26 L226 23 L233 26Z M262 22 L256 32 L262 29 L268 32Z" fill="#fff"/>')
+ +RG('riviere',`<path d="${RIV}" stroke="transparent" stroke-width="24" fill="none"/><path d="${RIV}" stroke="#3d9be0" stroke-width="9" fill="none" stroke-linecap="round"/>`)
+ +RG('route',`<path d="${ROU}" stroke="transparent" stroke-width="22" fill="none"/><path d="${ROU}" stroke="#8d8d8d" stroke-width="7" fill="none" stroke-linecap="round"/><path d="${ROU}" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>`)
+ +RG('village',[[218,150],[244,140],[252,166],[226,174]].map(([x,y])=>`<rect x="${x}" y="${y}" width="18" height="14" fill="#fff3d6" stroke="#8f5826" stroke-width="1.5"/><path d="M${x-3} ${y} L${x+9} ${y-10} L${x+21} ${y}Z" fill="#e63946"/>`).join('')+'<rect x="210" y="128" width="72" height="64" fill="transparent"/>')
+ +'</svg>';
 const ile=i=>`<svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="116" rx="94" ry="28" fill="#fff" opacity=".3"/><path d="M12 112 Q18 70 100 66 Q182 70 188 112 Q100 142 12 112Z" fill="#ffe2a0"/><path d="M24 104 Q30 74 100 72 Q170 74 176 104 Q100 126 24 104Z" fill="${i.sol}"/>${i.deco}</svg>`;
 
 /* ---------- Navigation ---------- */
@@ -383,10 +1001,11 @@ function accueil(){
  if(!j.dodo&&P.jours>=3&&P.jours%3===0&&P.fete!==today()){P.fete=today();save();t=`${MOTS[P.jours]||P.jours} jours de suite ! Nounours fait la fête !`;$('#oursaccueil').innerHTML=ours('fier');hop('#oursaccueil');ding()}
  dire(t,'ours');
 }
+function conseille(){const lim=Date.now()-7*864e5,n=m=>S.sessions.filter(x=>x.monde===m.id&&x.debut>lim&&x.exercices).length;return C.mondes.filter(m=>m.actif).sort((a,b)=>n(a)-n(b))[0]}
 function carte(){
- show('map');
- $('#iles').innerHTML=ILES.map(i=>{const on=i.id==='riviere';return `<button class="ile ${on?'brille':'dort'}" data-act="ile" data-id="${i.id}" aria-label="${i.nom}">${ile(i)}<span>${i.nom}</span>${on?'':'<span class="zz">z z</span>'}</button>`}).join('');
- dire('Choisis une île. La rivière brille : elle t’attend !','ours');
+ show('map');const con=conseille();
+ $('#iles').innerHTML=C.mondes.map(m=>`<button class="ile ${!m.actif?'dort':m.id===con.id?'brille':''}" data-act="ile" data-id="${m.id}" aria-label="${esc(m.nom)}">${ile(DECO[m.id])}<span>${esc(m.nom)}</span>${m.actif?'':'<span class="zz">z z</span>'}</button>`).join('');
+ dire(`Choisis une île. ${cap(con.dit)} brille : ${con.f?'elle':'il'} t’attend !`,'ours');
 }
 
 /* ---------- Moteur d'exercices ---------- */
@@ -397,16 +1016,42 @@ function consigne(it){const T=it.T,k=SK[it.sk];
  if(it.type==='remplir')return `Mets ${mot(it.n,T.f)} ${it.n>1?T.pl:T.sg} dans le ${T.cont}. Puis touche le bouton vert.`;
  return `Dans le ${T.cont}, il y a ${mot(it.n,T.f)} ${it.n>1?T.pl:T.sg}. Ajoute des ${T.pl} pour en avoir cinq. Puis touche le bouton vert.`}
 function fabrique(k,prm){
+ if(NOUVEAUX.includes(k.type))return fabImg(k,prm);
  const p=prm?prm.split(':'):null,t=p?p[1]:pick(k.choses);
  const it={sk:k.id,type:k.type,tpl:k.gabarit,t,T:TH[t]};
  if(k.type==='comparer'){let a,b,sens;if(p){[a,b,sens]=p[0].split('-');a=+a;b=+b}else{a=rnd(k.min,k.max);do{b=rnd(k.min,k.max)}while(b===a);sens=pick(['plus','moins'])}Object.assign(it,{a,b,sens,rep:(sens==='plus')===(a>b)?0:1,cle:`${a}-${b}-${sens}`})}
- else{it.n=p?+p[0]:k.type==='completer'?rnd(1,4):rnd(k.min,k.max);it.cle=String(it.n)}
+ else{it.n=p?+p[0]:k.type==='completer'?rnd(1,4):rnd(k.min,k.max);it.cle=String(it.n);it.rep=it.n}
  it.id=`${k.id}:${it.cle}:${t}`;
  if(k.type==='compter'||k.type==='de'){const hi=k.type==='de'||k.choix==='de'?6:10,s=new Set([it.n]);let g=0;while(s.size<k.nbChoix&&g++<60){const d=it.n+pick([-2,-1,1,2,3,-3]);if(d>=1&&d<=hi)s.add(d)}it.choix=shuffle([...s])}
  it.consigne=consigne(it);return it}
+const NOUVEAUX=['suite','intrus','intrusForme','couleur','forme','position','saison','cote','paysage','milieu','carte'];
+function fabImg(k,prm){
+ const p=prm?prm.split(':')[0]:null,it={sk:k.id,type:k.type,tpl:'toucher',t:'x'},F=Object.keys(C.formes),K=Object.keys(C.couleurs),P=Object.keys(C.paysages),TT=Object.keys(TH);
+ let cle,scene='',cartes=[],gal=true;const c=(v,svg,lab,ar)=>({v,svg,lab,ar});
+ if(k.type==='paysage'){cle=p||pick(P);cartes=shuffle([cle,...shuffle(P.filter(x=>x!==cle)).slice(0,k.nbChoix-1)]).map(x=>c(x,pay(x),C.paysages[x].nom,1.6));it.consigne=`Touche ${C.paysages[cle].nom}.`;it.voici=`Voici ${C.paysages[cle].nom}.`}
+ if(k.type==='milieu'){const a=(p&&C.animaux.find(x=>x.id===p))||pick(C.animaux);cle=a.id;it.rep=a.milieu;gal=false;scene=`<div class="animal">${ani(a.id)}</div>`;cartes=shuffle([a.milieu,...shuffle(P.filter(x=>x!==a.milieu)).slice(0,k.nbChoix-1)]).map(x=>c(x,pay(x),C.paysages[x].nom));it.consigne=`Où vit ${a.nom} ? Touche son paysage.`;it.voici=`${cap(a.nom)} vit ${C.paysages[a.milieu].ou}.`}
+ if(k.type==='carte'){cle=p||pick(Object.keys(C.lieux));scene=carteSVG();it.consigne=`Sur la carte, touche ${C.lieux[cle]}.`;it.voici=`Voici ${C.lieux[cle]}.`}
+ if(k.type==='suite'){let m;if(p)m=p.split('_').map(x=>x.split('.'));else{const fs=shuffle(F),cs=shuffle(K);m=Array.from({length:k.motif},(_,i)=>[fs[i],cs[i]])}
+  cle=m.map(x=>x.join('.')).join('_');const rep=m[5%m.length];it.rep=rep.join('.');
+  const autres=[];const fs=shuffle(F),cs=shuffle(K);for(const f of fs)for(const co of cs){if(autres.length<k.nbChoix-m.length&&!m.some(x=>x[0]===f&&x[1]===co)&&!autres.some(x=>x[0]===f&&x[1]===co))autres.push([f,co])}
+  gal=false;scene=`<div class="seq">${[0,1,2,3,4].map(i=>`<div>${forme(...m[i%m.length])}</div>`).join('')}<div class="trou">?</div></div>`;
+  cartes=shuffle([...m,...autres]).map(x=>c(x.join('.'),forme(...x),nomFC(...x)));it.consigne='Regarde la suite. Qu’est-ce qui vient après ? Touche la bonne forme.';it.voici=`Après, il y a ${nomFC(...rep)}.`}
+ if(k.type==='intrus'){let A,B;if(p)[A,B]=p.split('-');else{[A,B]=shuffle(TT)}cle=`${A}-${B}`;it.rep='b';
+  const sv=t=>`<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-${t}"/></svg>`,T=TH[B];
+  cartes=shuffle([c('a0',sv(A),TH[A].sg),c('a1',sv(A),TH[A].sg),c('b',sv(B),T.sg)]);it.consigne='Touche celui qui n’est pas pareil que les autres.';it.voici=`C’est ${T.f?'la':'le'} ${T.sg} : ${T.f?'elle':'il'} n’est pas pareil${T.f?'le':''}.`}
+ if(k.type==='intrusForme'){let f,g,cs;if(p){[f,g]=p.split('-');cs=shuffle(K).slice(0,3)}else{[f,g]=shuffle(F);cs=shuffle(K).slice(0,3)}cle=`${f}-${g}`;it.rep='g';
+  cartes=shuffle([...cs.map((co,i)=>c('f'+i,forme(f,co),C.formes[f].nom)),c('g',forme(g,pick(cs)),C.formes[g].nom)]);it.consigne='Touche celui qui n’est pas pareil que les autres. Regarde bien les formes.';it.voici=`Voilà l’intrus : c’est ${C.formes[g].seul}.`}
+ if(k.type==='couleur'){cle=p||pick(K);cartes=shuffle([cle,...shuffle(K.filter(x=>x!==cle)).slice(0,k.nbChoix-1)]).map(x=>c(x,ballon(x),'ballon '+x));it.consigne=`Touche le ballon ${cle}.`;it.voici=`Voici le ballon ${cle}.`}
+ if(k.type==='forme'){cle=p||pick(F);const cs=shuffle(K);cartes=shuffle([cle,...shuffle(F.filter(x=>x!==cle)).slice(0,k.nbChoix-1)]).map((x,i)=>c(x,forme(x,cs[i]),C.formes[x].nom));it.consigne=`Touche ${C.formes[cle].nom}.`;it.voici=`Voici ${C.formes[cle].nom}.`}
+ if(k.type==='position'){cle=p||pick(['sur','sous']);cartes=shuffle(['sur','sous']).map(x=>c(x,position(x),x+' la table'));it.consigne=`Touche l’image où le ballon est ${cle} la table.`;it.voici=`Ici, le ballon est ${cle} la table.`}
+ if(k.type==='saison'){cle=p||pick(Object.keys(C.saisons));cartes=shuffle(Object.keys(C.saisons)).map(x=>c(x,arbre(x),'arbre '+C.saisons[x]));it.consigne=`Touche l’arbre ${C.saisons[cle]}.`;it.voici=`Voici l’arbre ${C.saisons[cle]}.`}
+ if(k.type==='cote'){let A,B,cote;if(p){[cote,A,B]=p.split('-')}else{cote=pick(['gauche','droite']);[A,B]=shuffle(TT)}cle=`${cote}-${A}-${B}`;it.rep=cote;
+  const sv=t=>`<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#t-${t}"/></svg>`;cartes=[c('gauche',sv(A),TH[A].sg),c('droite',sv(B),TH[B].sg)];it.consigne=`Touche l’objet qui est à ${cote}.`;it.voici=`Voilà, celui-ci est à ${cote}.`}
+ if(it.rep==null)it.rep=cle;it.cle=cle;it.id=`${k.id}:${cle}:x`;it.view={scene,cartes,gal};return it;
+}
 function genere(sk,prm){let it;for(let i=0;i<12;i++){it=fabrique(SK[sk],prm);if(prm||!G.vus.includes(it.id))break}return it}
 function prochain(){
- const niv=S.mondes.riviere.niveau,ks=C.competences.filter(k=>k.niveau===niv).map(k=>k.id);
+ const niv=etat(G.monde).niveau,ks=C.competences.filter(k=>k.monde===G.monde&&k.niveau===niv).map(k=>k.id);
  const dus=Object.entries(S.items).filter(([id,h])=>h.prochaineRevision&&h.prochaineRevision<=today()&&ks.includes(id.split(':')[0])&&!G.vus.includes(id));
  if(dus.length&&Math.random()<.6){const id=pick(dus)[0],i=id.indexOf(':');return genere(id.slice(0,i),id.slice(i+1))}
  const der=G.res.length?G.res[G.res.length-1].sk:null;
@@ -414,17 +1059,22 @@ function prochain(){
  const c=ks.filter(k=>k!==der||ks.length===1).sort((a,b)=>prio(a)-prio(b));
  return genere(Math.random()<.7?c[0]:pick(c));
 }
-function lancerSerie(){
+function lancerSerie(mid){
  if(jour().dodo)return dodo();
  const P=S.portefeuille;if(P.dernier!==today()){P.jours=P.dernier===plusJours(-1)?P.jours+1:1;P.dernier=today()}
- G={i:0,total:5,res:[],vus:[],sess:{debut:Date.now(),fin:0,monde:'riviere',exercices:0,etoiles:0,premier:0,reussis:0}};
+ G={monde:mid,i:0,total:5,res:[],vus:[],sess:{debut:Date.now(),fin:0,monde:mid,exercices:0,etoiles:0,premier:0,reussis:0}};
  S.sessions.push(G.sess);S.sessions=S.sessions.slice(-60);save();
  show('play');exo(prochain());
 }
 function exo(it){
  G.it=it;G.e=0;G.rap=0;G.montre=false;G.verrou=false;G.indice=false;G.t0=Date.now();G.vus.push(it.id);
  const sc=$('#scene'),sd=$('#side'),k=SK[it.sk];
- $('#main').dataset.mode=it.type;sc.className='scene '+(it.t==='pomme'?'verger':'eau');sd.className='side';sc.innerHTML='';sd.innerHTML='';
+ $('#main').dataset.mode=it.type;sc.className='scene '+(G.monde==='riviere'?(it.t==='pomme'?'verger':'eau'):mdef(G.monde).fond);sd.className='side';sc.innerHTML='';sd.innerHTML='';sc.style.removeProperty('--n');
+ if(it.view){const V=it.view,card=x=>`<button class="card pic" data-act="rep" data-v="${x.v}" aria-label="${esc(x.lab)}"${x.ar?` style="--ar:${x.ar}"`:''}>${x.svg}</button>`;
+  $('#main').dataset.mode=V.gal?'galerie':it.type==='suite'?'suite':'large';
+  if(V.gal&&V.cartes.length){sc.classList.add('gal');sc.style.setProperty('--n',V.cartes.length);sc.innerHTML=V.cartes.map(card).join('')}
+  else{sc.innerHTML=V.scene;sd.innerHTML=V.cartes.map(card).join('')}
+  sd.classList.toggle('quatre',V.cartes.length===4&&!V.gal);mini('content');majTop();dire(it.consigne);return}
  if(it.type==='compter'){sc.innerHTML=tas(it.n,it.t);sd.innerHTML=it.choix.map(v=>`<button class="card" data-act="rep" data-v="${v}" aria-label="${v}">${k.choix==='de'?de(v):`<span class="num">${v}</span>`}</button>`).join('')}
  if(it.type==='de'){sc.innerHTML=`<div class="bigde">${de(it.n)}</div>`;sd.innerHTML=it.choix.map(v=>`<button class="card grp" data-act="rep" data-v="${v}" aria-label="${v}">${tas(v,it.t)}</button>`).join('')}
  if(it.type==='comparer')sc.innerHTML=[it.a,it.b].map((v,i)=>`<button class="card cont ${it.T.cont}" data-act="rep" data-v="${i}" aria-label="${it.T.cont} ${i+1}">${tas(v,it.t)}</button>`).join('');
@@ -439,9 +1089,9 @@ function exo(it){
  mini('content');majTop();dire(it.consigne);
 }
 function majSlots(){const z=$('#slots');if(!z)return;if(!G.indice){z.innerHTML='';return}const n=$('#dst').children.length,c=G.it.cible;z.innerHTML=Array.from({length:Math.max(n,c)},(_,i)=>`<i class="${i<c?(i<n?'plein':''):'trop'}"></i>`).join('')}
-function griser(b){const it=G.it,bonne=it.type==='comparer'?it.rep:it.n,cards=$$('#play .card');
+function griser(b){const it=G.it;
  if(it.type==='comparer'){badges();return}
- const faux=cards.filter(c=>+c.dataset.v!==bonne),garde=pick(faux.filter(c=>c!==b))||null;
+ const faux=$$('#play [data-act=rep]').filter(c=>c.dataset.v!==String(it.rep)),garde=faux.length>1?pick(faux.filter(c=>c!==b)):null;
  faux.forEach(c=>{if(c!==garde)c.classList.add('off')})}
 function badges(){const it=G.it;if($('#scene .badge'))return;$$('#scene .card').forEach((c,i)=>c.insertAdjacentHTML('beforeend',`<span class="badge">${[it.a,it.b][i]}</span>`))}
 async function montrer(g){
@@ -456,17 +1106,18 @@ async function montrer(g){
  if(it.type==='compter'){const els=$$('#scene .th');for(let i=0;i<els.length;i++){if(g!==gen)return;els[i].classList.add('hl');await dire(MOTS[i+1])}}
  if(it.type==='de')await dire(`Le dé a ${MOTS[it.n]} point${it.n>1?'s':''}.`);
  if(it.type==='comparer')badges();
- const bonne=it.type==='comparer'?it.rep:it.n,c=$$('#play .card').find(c=>+c.dataset.v===bonne);if(c)c.classList.add('win');
+ if(it.view)await dire(it.voici);
+ const c=$$('#play [data-act=rep]').find(c=>c.dataset.v===String(it.rep));if(c)c.classList.add('win');
 }
 async function repondre(b){
  if(!G||G.verrou)return;
- const it=G.it,v=+b.dataset.v,ok=it.type==='comparer'?v===it.rep:v===it.n;
+ const it=G.it,v=b.dataset.v,ok=v===String(it.rep);
  if(ok)return reussite(b);
  if(Date.now()-G.t0<1000)G.rap++;G.t0=Date.now();
- G.e++;maitrise(it.sk,-4);doux();mini('pensif');b.classList.remove('non');void b.offsetWidth;b.classList.add('non');
+ G.e++;maitrise(it.sk,-4);doux();mini('pensif');if(!b.classList.contains('rg')){b.classList.remove('non');void b.offsetWidth;b.classList.add('non')}
  const chiffre=it.type==='compter'&&SK[it.sk].choix==='chiffre';
- if(G.e===1)dire((chiffre?`Ça, c’est ${MOTS[v]}. `:'')+'Écoute bien. '+it.consigne);
- else if(G.e===2){griser(b);dire(it.type==='comparer'?`Regarde les nombres. Touche le ${it.T.cont} où il y en a le ${it.sens}.`:'Regarde bien. Il n’en reste que deux.','ours')}
+ if(G.e===1)dire((chiffre?`Ça, c’est ${MOTS[+v]}. `:'')+'Écoute bien. '+it.consigne);
+ else if(G.e===2){griser(b);const n=$$('#play [data-act=rep]:not(.off)').length;dire(it.type==='comparer'?`Regarde les nombres. Touche le ${it.T.cont} où il y en a le ${it.sens}.`:n<2?'Regarde bien : c’est celui qui reste.':`Regarde bien. Il n’en reste que ${MOTS[n]}.`,'ours')}
  else await montrerEtSuite();
 }
 async function montrerEtSuite(){const g=gen;G.verrou=true;await montrer(g);if(g!==gen)return;G.montre=true;await dire('Voilà ! On en refait un pareil.','ours');if(g===gen)fin(1)}
@@ -497,10 +1148,10 @@ async function fin(et){
  exo(G.montre?genere(it.sk):prochain());
 }
 function finSerie(){
- const W=S.mondes.riviere,n=G.res.length;let rare=null;
+ const W=etat(G.monde),n=G.res.length,D=mdef(G.monde),maxN=Math.max(...C.competences.filter(k=>k.monde===G.monde).map(k=>k.niveau));let rare=null;
  if(n>=3){W.series.push(Math.round(G.res.filter(r=>!r.montre&&r.e===0).length/n*100));W.series=W.series.slice(-3)}
- const ks=C.competences.filter(k=>k.niveau===W.niveau).map(k=>k.id),m=ks.map(k=>skill(k).maitrise);
- if(W.series.length>=3&&W.series.every(x=>x>=80)&&Math.min(...m)>=80){rare=C.rares.riviere[W.niveau-1];if(possede(rare))rare=null;if(W.niveau<2){W.niveau++;W.series=[]}}
+ const ks=C.competences.filter(k=>k.monde===G.monde&&k.niveau===W.niveau).map(k=>k.id),m=ks.map(k=>skill(k).maitrise);
+ if(W.series.length>=3&&W.series.every(x=>x>=80)&&Math.min(...m)>=80){rare=(D.rares||[])[W.niveau-1]||null;if(rare&&possede(rare))rare=null;if(W.niveau<maxN){W.niveau++;W.series=[]}}
  else if(W.niveau>1&&m.reduce((a,b)=>a+b,0)/m.length<40){W.niveau--;W.series=[]}
  save();coffre(rare);
 }
@@ -582,33 +1233,33 @@ function touche(k){
  $('#gval').textContent=GT.s||'—';
  if(GT.s.length===2){if(+GT.s===GT.v)return parent();const[m,v]=pick(PORTES);GT={v,s:''};$('#gmot').textContent=m;$('#gval').textContent='—'}
 }
-const libelle=id=>{const[sk,cle,t]=id.split(':'),k=SK[sk],T=TH[t];if(!k||!T)return id;if(k.type==='comparer'){const[a,b,s]=cle.split('-');return `${k.nom} · ${a} et ${b} ${T.pl} (le ${s})`}return `${k.nom} · ${cle} ${+cle>1?T.pl:T.sg}${k.type==='completer'?' au départ':''}`};
+const libelle=id=>{const[sk,cle,t]=id.split(':'),k=SK[sk],T=TH[t];if(k&&!T){const a=C.animaux.find(x=>x.id===cle);return `${k.nom} · ${(C.paysages[cle]&&C.paysages[cle].nom)||C.lieux[cle]||(a&&a.nom)||C.saisons[cle]||(C.formes[cle]&&C.formes[cle].nom)||cle.replace(/[._-]/g,' ')}`}if(!k||!T)return id;if(k.type==='comparer'){const[a,b,s]=cle.split('-');return `${k.nom} · ${a} et ${b} ${T.pl} (le ${s})`}return `${k.nom} · ${cle} ${+cle>1?T.pl:T.sg}${k.type==='completer'?' au départ':''}`};
 const fmt=ms=>new Date(ms).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 function parent(){
- show('parent');const j=jour(),W=S.mondes.riviere,ser=S.sessions.filter(s=>s.exercices).slice(-5);
+ show('parent');const j=jour(),ser=S.sessions.filter(s=>s.exercices).slice(-5);
  const tot=ser.reduce((a,s)=>a+s.exercices,0),pc=ser.reduce((a,s)=>a+(s.premier||0),0),taux=tot?Math.round(pc/tot*100):null;
  const zone=taux==null?'Aucune série jouée pour l’instant.':taux<70?'Sous la zone visée (70 à 85 %) : le moteur revient sur les compétences fragiles.':taux>85?'Au-dessus de la zone visée : le niveau suivant arrive quand chaque compétence dépasse 80.':'Dans la zone d’apprentissage visée (70 à 85 %).';
  const diff=Object.entries(S.items).filter(([,h])=>h.echecs>0).sort((a,b)=>b[1].echecs-a[1].echecs).slice(0,6);
  $('#pp').innerHTML=`
  <div class="row" style="justify-content:space-between"><h1>Espace parent</h1><button class="btn sec" data-act="home">Retour au jeu</button></div>
- <p class="note">Prototype phase 1 · Rivière des Nombres. La progression est enregistrée dans ce navigateur, sur cet appareil uniquement. Les voix sont synthétiques en attendant vos enregistrements.</p>
+ <p class="note">Prototype · 4 îles jouables (nombres, logique, découverte, géographie). La Forêt des Lettres attend vos enregistrements de sons. La progression est enregistrée dans ce navigateur, sur cet appareil uniquement. Les voix sont synthétiques en attendant vos enregistrements.</p>
  <div class="kpi">
   <div>Temps de jeu aujourd’hui<b>${Math.round(j.secondes/60)} / ${S.reglages.duree+j.bonus} min</b></div>
   <div>Réussite du premier coup<b>${taux==null?'–':taux+' %'}</b><span class="note">5 dernières séries</span></div>
-  <div>Niveau de la rivière<b>${W.niveau} sur 2</b></div>
+  <div>Séries jouées<b>${S.sessions.filter(x=>x.exercices).length}</b></div>
   <div>Objets gagnés<b>${S.inventaire.length} / ${C.objets.length}</b></div>
  </div>
  <p>${zone}</p>
  ${j.dodo?'<p class="row"><span>Nounours fait la sieste jusqu’à demain.</span><button class="btn" data-act="bonus">Autoriser une série de plus</button></p>':''}
  <h2>Compétences</h2>
  <div class="scroll"><table><thead><tr><th>Compétence</th><th>Niveau</th><th>Maîtrise</th><th class="n">Score</th></tr></thead><tbody>
- ${C.competences.map(k=>{const s=S.competences[k.id],v=s?s.maitrise:0;return `<tr><td>${esc(k.nom)}${k.niveau===W.niveau?' <span class="note">(en cours)</span>':''}</td><td>${k.niveau}</td><td><div class="bar"><i class="${v>=80?'hi':v<40&&s?'lo':''}" style="width:${v}%"></i></div></td><td class="n">${s?v:'–'}</td></tr>`}).join('')}
+ ${C.mondes.filter(m=>m.actif).map(m=>`<tr><th colspan="4">${esc(m.nom)} · niveau ${etat(m.id).niveau}</th></tr>`+C.competences.filter(k=>k.monde===m.id).map(k=>{const s=S.competences[k.id],v=s?s.maitrise:0;return `<tr><td>${esc(k.nom)}${k.niveau===etat(m.id).niveau?' <span class="note">(en cours)</span>':''}</td><td>${k.niveau}</td><td><div class="bar"><i class="${v>=80?'hi':v<40&&s?'lo':''}" style="width:${v}%"></i></div></td><td class="n">${s?v:'–'}</td></tr>`}).join('')).join('')}
  </tbody></table></div>
  <p class="note">Bonne réponse du premier coup +8, après indice +3, chaque erreur −4. Niveau suivant : 3 séries à 80 % et toutes les compétences ≥ 80. Retour au niveau 1 si la moyenne passe sous 40.</p>
  <h2>Exercices qui posent problème</h2>
  ${diff.length?`<div class="scroll"><table><thead><tr><th>Exercice</th><th class="n">Erreurs / essais</th><th class="n">À revoir le</th></tr></thead><tbody>${diff.map(([id,h])=>`<tr><td>${esc(libelle(id))}</td><td class="n">${h.echecs} / ${h.tentatives}</td><td class="n">${h.prochaineRevision?esc(h.prochaineRevision.split('-').reverse().join('/')):'acquis'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Aucun pour l’instant.</p>'}
  <h2>Dernières séries</h2>
- ${ser.length?`<div class="scroll"><table><thead><tr><th>Début</th><th class="n">Durée</th><th class="n">Exercices</th><th class="n">Étoiles</th><th class="n">1er coup</th></tr></thead><tbody>${ser.slice().reverse().map(s=>`<tr><td>${fmt(s.debut)}</td><td class="n">${Math.max(1,Math.round((s.fin-s.debut)/60000))} min</td><td class="n">${s.exercices}</td><td class="n">${s.etoiles}</td><td class="n">${Math.round((s.premier||0)/s.exercices*100)} %</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Aucune série pour l’instant.</p>'}
+ ${ser.length?`<div class="scroll"><table><thead><tr><th>Début</th><th>Île</th><th class="n">Durée</th><th class="n">Exercices</th><th class="n">Étoiles</th><th class="n">1er coup</th></tr></thead><tbody>${ser.slice().reverse().map(s=>`<tr><td>${fmt(s.debut)}</td><td>${esc(mdef(s.monde).nom||'')}</td><td class="n">${Math.max(1,Math.round((s.fin-s.debut)/60000))} min</td><td class="n">${s.exercices}</td><td class="n">${s.etoiles}</td><td class="n">${Math.round((s.premier||0)/s.exercices*100)} %</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Aucune série pour l’instant.</p>'}
  <h2>Réglages</h2>
  <p><label for="prenom">Prénom de l’enfant</label><input type="text" id="prenom" maxlength="20" autocomplete="off"></p>
  <p>Durée de jeu par jour</p>
@@ -630,7 +1281,7 @@ function parent(){
 /* ---------- Événements ---------- */
 const ACT={home:accueil,jouer:()=>jour().dodo?dire('Chut… Nounours dort. On rejouera demain !','ours'):carte(),chambre,parent:porte,
  caresse:()=>{if(jour().dodo)return dire('Zzz…','ours');$('#oursaccueil').innerHTML=ours('surpris');hop('#oursaccueil');dire(pick(['Hi hi, ça chatouille !','Tu veux jouer avec moi ?','J’aime bien compter les poissons !','On va à la rivière ?']),'ours')},
- ile:b=>b.dataset.id==='riviere'?lancerSerie():dire('Cette île dort encore. Elle se réveillera bientôt !','ours'),
+ ile:b=>{const m=mdef(b.dataset.id);if(m.actif)lancerSerie(m.id);else dire('Cette île dort encore. Elle se réveillera bientôt !','ours')},
  ecouter:()=>{if(G&&G.it)dire(G.it.consigne)},rep:repondre,valider,ouvrir,suite:apresCadeau,prendre,porter,k:b=>touche(b.dataset.k),
  plein:()=>{const d=document.documentElement;try{const p=d.requestFullscreen&&d.requestFullscreen();if(p&&p.then)p.then(()=>{try{const l=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(l&&l.catch)l.catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}},
  duree:b=>{S.reglages.duree=+b.dataset.v;save();parent()},

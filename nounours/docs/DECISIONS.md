@@ -38,3 +38,9 @@ La spécification disait : « lettres prononcées par leur son ET leur nom ». C
    - **Voix des parents.** C'est la plus rassurante pour l'enfant, et elle ne coûte rien.
    - **Voix de synthèse du téléphone.** L'espace parent permet de choisir une voix pour les consignes et une pour Nounours, et de régler la hauteur de celle de Nounours. Préférer les voix installées sur l'appareil à celles marquées « en ligne ».
    - **Personnage original.** Par exemple une « fée des neiges » propre au jeu, qui accueille l'enfant sur la Montagne Logique, interprétée par un parent.
+
+## Ajouts du 3 décembre 2026 (soir)
+
+- **4 îles jouables au lieu d'une.** C'est votre demande. La Forêt des Lettres reste fermée tant que les sons ne sont pas enregistrés, puisque la voix de synthèse dit le nom des lettres.
+- **Nouvelle île de géographie, l'« Île du Tour du Monde ».** Elle n'existait pas dans la spécification. Elle s'appuie sur le domaine « Explorer le monde » du programme de maternelle (se repérer dans l'espace, découvrir des milieux, lire une représentation simple). Contenu : paysages, animaux et leur milieu, lecture d'une carte vue du dessus.
+- **Coût.** Chaque île ajoutée réutilise le même gabarit « toucher la bonne image » : il suffit d'ajouter des dessins et des données JSON, sans toucher au moteur.
