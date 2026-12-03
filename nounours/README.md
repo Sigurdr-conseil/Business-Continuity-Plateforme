@@ -9,15 +9,67 @@ Jeu éducatif hors ligne pour un enfant de 5 ans (Grande Section) : nombres, log
 
 ## Contenu du prototype
 
-Le prototype a dépassé la phase 1 prévue (un seul monde) : 4 îles sur 5 sont jouables, chacune avec 2 niveaux.
+4 îles sur 5 sont jouables. Chacune propose **9 jeux** et **5 niveaux de difficulté**, soit 36 jeux. Chaque île démarre avec 5 à 7 jeux ; les autres apparaissent aux niveaux suivants. Chaque jeu se durcit lui-même à chaque niveau : plus d'objets, plus de choix, des réponses plus proches les unes des autres.
 
-| Île | Niveau 1 | Niveau 2 |
+**Rivière des Nombres**
+
+| Jeu | Dès le niveau | Du niveau 1 au niveau 5 |
 |---|---|---|
-| Rivière des Nombres | Dénombrer jusqu'à 5, reconnaître le dé, mettre jusqu'à 5 objets | Compter jusqu'à 10, comparer, compléter à 5, mettre jusqu'à 10 objets |
-| Montagne Logique | Suites AB, trouver l'intrus | Suites ABC, intrus de forme |
-| Jardin Découverte | Couleurs, formes, sur / sous | Saisons, gauche / droite |
-| Île du Tour du Monde (géographie) | Reconnaître les paysages (mer, montagne, campagne, ville, désert, banquise, forêt), où vivent les animaux | Lire une carte vue du dessus (mer, plage, rivière, forêt, montagne, village, route), où vivent les animaux avec 4 choix |
-| Forêt des Lettres | Fermée | Fermée |
+| Compter les objets | 1 | 1 à 4 objets, réponse en dé → 10 à 20 objets, 5 nombres proches |
+| Reconnaître les dés | 1 | 1 dé jusqu'à 3 → 2 dés (jusqu'à 12), réponse en chiffre |
+| Comparer (plus / moins) | 1 | écart de 3 au moins → écart de 1 ; puis les gros objets trompent l'œil ; puis deux nombres jusqu'à 20 |
+| Mettre le bon nombre d'objets | 1 | jusqu'à 5 (but en dé) → 10 à 15 (but en chiffre) |
+| Associer un chiffre et une quantité | 1 | jusqu'à 3 → 8 à 15, groupes proches |
+| Ranger du plus petit au plus grand | 1 | 3 tours → 5 tours, puis 4 nombres jusqu'à 20 |
+| Compléter jusqu'à un nombre | 2 | jusqu'à 5 → jusqu'à 10 |
+| Nombre qui manque | 2 | suite jusqu'à 6 → jusqu'à 20, trou au milieu, suites qui descendent |
+| Ajouter et enlever | 2 | additions jusqu'à 4 en images → additions et soustractions jusqu'à 10 en chiffres |
+
+**Montagne Logique**
+
+| Jeu | Dès le niveau | Du niveau 1 au niveau 5 |
+|---|---|---|
+| Suites logiques | 1 | motif AB → AABC, ABCC, trou au milieu, formes ou couleurs proches |
+| Trouver l'intrus | 1 | objet différent → forme, couleur, puis quantité différente, parmi 5 |
+| Trouver l'image identique | 1 | 2 cases → 6 cases, variantes très proches |
+| Associer à son ombre | 1 | objets → animaux → compositions de 2 puis 3 formes |
+| Reproduire un modèle | 1 | grille 2×2 → 4×4 à deux couleurs |
+| Trier et classer | 1 | 4 objets, 2 boîtes par couleur → 9 objets, 3 boîtes, tailles mélangées |
+| Mémoire : ce qui a disparu | 1 | 3 images → 6 images, 5 choix |
+| Tableau à double entrée | 2 | 2×2 → 3×3, puis tableau vide |
+| Symétrie | 3 | grille 3×4 → 4×6 |
+
+**Jardin Découverte**
+
+| Jeu | Dès le niveau | Du niveau 1 au niveau 5 |
+|---|---|---|
+| Couleurs | 1 | 4 couleurs → 11 couleurs (marron, gris, noir, blanc), 6 choix |
+| Formes | 1 | rond, carré, triangle → 9 formes (losange, ovale, cœur, hexagone), tournées, puis en contour |
+| Se repérer | 1 | sur / sous → à côté, devant, derrière, 5 choix |
+| Saisons | 1 | 2 arbres → suite des saisons avec un trou au début, au milieu ou à la fin |
+| Gauche / droite | 1 | 2 objets → 5 objets ; puis « juste à gauche de celui qui brille » |
+| Grand, petit, moyen | 1 | 2 tailles → 4 tailles proches, le moyen, puis la longueur des crayons |
+| Ranger dans l'ordre du temps | 2 | 3 images (pomme croquée, bonhomme de neige, bougie) → 4 images (plante, journée, verre) |
+| Météo et habits | 3 | quel habit pour ce temps → quel temps pour cet habit |
+| Mélanger les couleurs | 4 | rouge + jaune = ? (3 puis 4 choix) |
+
+**Île du Tour du Monde (géographie)**
+
+| Jeu | Dès le niveau | Du niveau 1 au niveau 5 |
+|---|---|---|
+| Reconnaître les paysages | 1 | 3 choix → 7 paysages |
+| Où vivent les animaux | 1 | 12 animaux, 3 → 5 choix ; puis « quel animal vit ici ? » |
+| Puzzle de paysage | 1 | 2 pièces → 9 pièces, pièces du même paysage |
+| Transports | 1 | voiture, bateau, avion → 8 véhicules ; puis « qui se déplace ici ? » |
+| Maisons du monde | 1 | igloo, chalet, tente… 3 → 5 choix, puis dans l'autre sens |
+| Lire une carte | 2 | toucher le lieu → dire où est l'épingle, 6 choix |
+| Vu de côté, vu d'en haut | 2 | 3 → 5 choix, puis dans l'autre sens |
+| Suivre un chemin fléché | 3 | 2 flèches sur 3×3 → 4 flèches sur 4×4 |
+| Coder un déplacement | 4 | choisir les flèches qui mènent le canard au drapeau (2 puis 3 flèches) |
+
+**Forêt des Lettres** : fermée.
+
+**Passage de niveau.** Une île monte d'un niveau après 3 séries d'affilée à 80 % ou plus de réussite du premier coup, à condition que chaque jeu du niveau ait été joué au moins une fois. Elle redescend d'un niveau après 2 séries d'affilée sous 40 %. Le niveau de chaque île s'affiche sur la carte (5 points dorés). Chaque niveau validé donne un objet rare de l'île : les 2 objets de base, puis leurs versions en or, puis une version magique.
 
 **Pourquoi la Forêt des Lettres reste fermée.** La méthode retenue apprend le son des lettres (« mmm »). Sans aucun audio, ce son ne peut pas être transmis. Cette île ne rouvrira qu'avec des jeux de lettres purement visuels (voir `docs/DECISIONS.md`).
 
@@ -27,26 +79,29 @@ Le prototype a dépassé la phase 1 prévue (un seul monde) : 4 îles sur 5 sont
 |---|---|
 | **Carte « modèle »** en haut à gauche (en haut de l'écran en portrait) | Ce qu'il faut faire. Flèche = « va avec ». Case orange en pointillés avec **?** = « trouve-le ». Case verte = exemple déjà réussi, à refaire de la même façon. |
 | **La main** | Montre le geste : où toucher (île conseillée, coffre, objet neuf dans la chambre), et comment glisser un objet dans le panier. |
-| **Le but sur le panier** | Le nombre d'objets à mettre : un dé au niveau 1, un chiffre au niveau 2. |
+| **Le but sur le panier** | Le nombre d'objets à mettre : un dé aux premiers niveaux, puis un chiffre. |
+| **Pastilles numérotées** | L'ordre dans lequel toucher (ranger, ordre du temps). |
+| **Boîtes avec étiquette** | Une tache de couleur ou une silhouette de forme : ce qui va dans la boîte (trier). |
+| **Barre qui se vide** | Le temps pour regarder avant que les images se cachent (mémoire). |
 | **Bouton ?** | Remontre le modèle et la main, sans compter comme une erreur. |
 
-Modèles par exercice : tas d'objets → dé ou nombre (compter) ; dé → groupe d'objets ; deux paniers en exemple, le plus plein ou le moins plein entouré de vert (comparer) ; pastille de peinture (couleur) ; silhouette grise (forme) ; étoile sur ou sous une planche (position) ; flocon, fleur, soleil ou feuille (saison) ; grande flèche (gauche / droite) ; suite d'exemple déjà complétée ; trois ronds et un triangle entouré (intrus) ; voilier, skis, tracteur, feu tricolore, cactus, igloo ou champignon (paysage) ; animal → paysage (milieu) ; vignette du lieu à trouver sur la carte.
+Chaque jeu a son modèle. Quelques exemples : tas d'objets → dé ou nombre (compter) ; deux paniers, le plus plein ou le moins plein entouré de vert (comparer) ; petite grille coloriée → même grille entourée de vert (reproduire) ; deux formes qui partent chacune vers sa boîte (trier) ; un œil, puis une rangée avec un trou (mémoire) ; une étoile jaune → la même en noir (ombre) ; tache rouge + tache jaune = tache orange (mélanges) ; vignette du lieu à trouver sur la carte.
 
 **Autres éléments.**
-- **Exercices.** Deux gabarits : « Toucher la bonne réponse » (sur une image, une carte ou une galerie d'images) et « Glisser-déposer » (on peut aussi toucher un objet pour le déplacer).
-- **Nounours.** Il est dessiné en SVG, avec 5 expressions et 17 objets superposables (9 communs, 8 rares, soit 2 par île).
+- **Exercices.** Six gabarits : toucher la bonne réponse ; toucher dans l'ordre ; colorier des cases ; glisser-déposer dans un panier ; trier dans plusieurs boîtes (toucher un objet le fait passer à la boîte suivante) ; mémoire (regarder, puis retrouver).
+- **Nounours.** Il est dessiné en SVG, avec 5 expressions et 29 objets superposables (9 communs, 20 rares, soit 5 par île).
 - **Île conseillée.** Sur la carte, l'île qui brille est la moins jouée des 7 derniers jours.
 - **Sauvegarde.** La progression est enregistrée à la fin de chaque exercice, dans un format qui suit les tables SQLite prévues.
 
 Ce qui est en place, conformément à la spécification :
 
-- **Score de maîtrise.** +8 / +3 / −4. Le niveau suivant se débloque après 3 séries à 80 % ou plus, avec toutes les compétences à 80 ou plus. Retour discret au niveau 1 si la moyenne passe sous 40.
-- **Erreurs.** 1re erreur : le modèle clignote (et, pour un mauvais chiffre, des points montrent la quantité qu'il représente ; la main remontre le glisser). 2e : indice visuel (choix grisés, nombres sur les paniers, ou ronds à remplir). 3e : la réponse est montrée, les objets se numérotent un par un et la main pointe la bonne réponse, puis un exercice similaire est proposé.
+- **Score de maîtrise.** +8 / +3 / −4 par jeu, visible dans l'espace parent. Le passage de niveau suit la règle ci-dessus (écart à la spécification, voir `docs/DECISIONS.md`).
+- **Erreurs.** 1re erreur : le modèle clignote (et, pour un mauvais chiffre, des points montrent la quantité qu'il représente ; la main remontre le glisser). 2e : indice visuel (choix grisés, nombres sur les paniers, ronds à remplir, cases ou objets mal placés entourés de rouge, ou la main sur la prochaine image à toucher). 3e : la réponse est montrée, les objets se numérotent un par un et la main pointe la bonne réponse, puis un exercice similaire est proposé.
 - **Répétition espacée.** Un item raté revient à J+1, puis J+3, puis J+7.
 - **Récompenses.** 3, 2 ou 1 étoile selon la réussite. Un coffre garanti à chaque série de 5, sans doublon. Jauge de 30 étoiles : l'enfant choisit un objet parmi 3. Un objet rare thématique à chaque niveau validé dans une île. Animation spéciale après 3 jours d'affilée.
 - **Clics au hasard.** Deux erreurs en moins d'une seconde suppriment les étoiles de l'exercice.
 - **Durée.** Limite de 10, 15 ou 20 minutes par jour. Une fois atteinte, la série se termine par son coffre, puis Nounours fait la sieste jusqu'au lendemain.
-- **Espace parent.** Accès par une question adulte (« tapez quarante-sept »). Tableau de bord : temps de jeu, réussite du premier coup comparée à la zone 70-85 %, maîtrise par compétence, items difficiles, dernières séries. Réglages : prénom, durée, animations réduites, volume des petits sons, effacement.
+- **Espace parent.** Accès par une question adulte (« tapez quarante-sept »). Tableau de bord : temps de jeu, réussite du premier coup comparée à la zone 70-85 %, niveau de chaque île, maîtrise par jeu, items difficiles, dernières séries. Réglages : prénom, durée, animations réduites, volume des petits sons, effacement.
 
 ### Limites assumées du prototype
 

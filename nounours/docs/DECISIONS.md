@@ -55,3 +55,14 @@ Votre demande : « des jeux sans consignes audio, tout doit pouvoir se faire uni
 - **Conséquence sur l'équipe.** La séance d'enregistrement des voix disparaît. Le coût se reporte sur le dessin des pictogrammes, qui restent du SVG codé.
 - **Conséquence sur la lecture.** La méthode retenue (le son des lettres, jamais leur nom) suppose de l'audio. Sans audio, la Forêt des Lettres ne peut proposer que des jeux visuels : retrouver la même lettre, associer majuscule et minuscule (ou script et cursive), recomposer un mot à partir d'un modèle. Elle reste fermée en attendant votre arbitrage.
 - **Ce qu'il faudra vérifier avec l'enfant.** Certaines notions sont plus abstraites sans mots : plus / moins, sur / sous, gauche / droite, saisons. Pendant le test, noter les exercices où l'enfant hésite devant le modèle.
+
+## Plus de jeux et une difficulté progressive (3 décembre 2026, nuit)
+
+Votre demande : « beaucoup plus de jeux et un niveau de difficulté plus élevé de manière progressive ».
+
+- **9 jeux par île au lieu de 4 à 7 exercices.** 36 jeux en tout, tous 100 % visuels. Le détail est dans le `README.md`.
+- **5 niveaux par île au lieu de 2.** Un niveau ne remplace plus une liste d'exercices par une autre : chaque jeu décrit ses réglages pour chaque niveau (en cascade dans le JSON). Le niveau 1 reste à la portée d'un enfant qui découvre le jeu ; le niveau 5 dépasse les attendus de Grande Section (nombres jusqu'à 20, soustractions, codage de déplacements, symétrie) pour laisser de la marge.
+- **Nouveaux gestes.** Toucher dans l'ordre, colorier une grille, trier dans plusieurs boîtes, mémoriser. Chacun a son repère visuel (pastilles numérotées, boîtes étiquetées, barre de temps).
+- **Écart à la spécification sur le passage de niveau.** La spécification demandait « 3 séries à 80 % et toutes les compétences à 80 ». Avec 9 jeux par niveau, il faudrait des dizaines de séries pour que chaque score atteigne 80. La règle devient : 3 séries d'affilée à 80 % et plus, et chaque jeu du niveau joué au moins une fois. Le retour en arrière se fait d'un seul niveau, après 2 séries d'affilée sous 40 % (au lieu d'un retour au niveau 1).
+- **Récompenses.** Avec 5 niveaux, chaque île donne 5 objets rares : ses 2 objets de base, puis leurs versions en or, puis une version magique (mêmes dessins, couleurs transformées).
+- **Ce qu'il faudra vérifier avec l'enfant.** Le rythme de montée (si l'enfant reste bloqué au même niveau plus d'une semaine, baisser le seuil à 70 %) et les jeux nouveaux pour lui (symétrie, tableau à double entrée, coder un déplacement), dont le modèle visuel est plus abstrait.
