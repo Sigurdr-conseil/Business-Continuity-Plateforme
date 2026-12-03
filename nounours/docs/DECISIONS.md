@@ -30,8 +30,11 @@ La spécification disait : « lettres prononcées par leur son ET leur nom ». C
 - **Les enregistrements changent.** Chaque phonème est enregistré isolé et tenu (environ 1 s), sans voyelle d'appui (« fff », pas « feu »).
 - **L'ordre doit suivre l'école.** Demander à l'enseignant(e) l'ordre d'introduction des sons utilisé en Grande Section, puis le reporter dans le JSON de la Forêt des Lettres.
 
-## Questions encore ouvertes
+## Réponses complémentaires (3 décembre 2026)
 
-1. Installation directe de l'APK sur l'appareil de l'enfant, ou publication sur Google Play ?
-2. Sur quel appareil l'enfant jouera-t-il (téléphone ou tablette, version d'Android) ?
-3. Qui enregistre les voix : vous, l'autre parent, les deux (une voix de narrateur, une voix pour Nounours) ?
+1. **Installation : directement sur le téléphone de l'enfant**, sans Google Play. On produira donc un APK signé avec notre propre clé, ciblant la dernière version d'Android. Pour l'installer, il suffira d'autoriser une fois l'installation d'applications inconnues pour le gestionnaire de fichiers. À vérifier au moment de l'installation : Google a annoncé que les applications installées hors du store devraient bientôt venir de développeurs vérifiés, avec un compte gratuit prévu pour les particuliers.
+2. **Appareil : un téléphone avec la dernière version d'Android.** Le format de référence est donc le téléphone en paysage. L'affichage tablette reste un bonus.
+3. **Voix : pas de voix de personnages de films.** On ne peut pas reproduire la voix d'un personnage sous licence ni celle de son interprète (droit d'auteur et droit de la personnalité sur la voix), même pour un usage familial. Options retenues, par ordre de préférence :
+   - **Voix des parents.** C'est la plus rassurante pour l'enfant, et elle ne coûte rien.
+   - **Voix de synthèse du téléphone.** L'espace parent permet de choisir une voix pour les consignes et une pour Nounours, et de régler la hauteur de celle de Nounours. Préférer les voix installées sur l'appareil à celles marquées « en ligne ».
+   - **Personnage original.** Par exemple une « fée des neiges » propre au jeu, qui accueille l'enfant sur la Montagne Logique, interprétée par un parent.

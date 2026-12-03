@@ -167,6 +167,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 .pp label{display:flex;gap:10px;align-items:center;min-height:44px}
 .pp input[type=checkbox]{width:24px;height:24px}
 .pp input[type=range]{width:min(100%,260px)}
+.pp select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:2px solid #cbbf9f;border-radius:12px;background:#fff;color:var(--ink);max-width:100%}
 .btn{min-height:44px;padding:0 18px;border-radius:22px;background:var(--orange);color:#fff;font-weight:800}
 .btn.sec{background:#fff;color:var(--ink);border:2px solid #cbbf9f}
 .btn.danger{background:#b3202d}
@@ -320,7 +321,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* ---------- Persistance locale (miroir des tables SQLite prévues) ---------- */
 const KEY='nounours.prototype.v1';
-const fresh=()=>({schema:1,profil:{prenom:'',cree:today()},competences:{},items:{},sessions:[],inventaire:[],portefeuille:{jauge:0,jours:0,dernier:'',fete:''},mondes:{riviere:{niveau:1,series:[]}},reglages:{duree:10,animReduites:false,volume:1},jour:{date:'',secondes:0,dodo:false,bonus:0}});
+const fresh=()=>({schema:1,profil:{prenom:'',cree:today()},competences:{},items:{},sessions:[],inventaire:[],portefeuille:{jauge:0,jours:0,dernier:'',fete:''},mondes:{riviere:{niveau:1,series:[]}},reglages:{duree:10,animReduites:false,volume:1,voixNarr:'',voixOurs:'',aiguOurs:1.45},jour:{date:'',secondes:0,dodo:false,bonus:0}});
 function migrate(o){const f=fresh();for(const k in f)if(o[k]==null)o[k]=f[k];o.schema=1;return o}
 let S=fresh();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -339,14 +340,15 @@ function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();i
 function tone(fs,type='triangle',dur=.15,vol=.18){const a=ac();if(!a)return;let t=a.currentTime;for(const f of fs){const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*S.reglages.volume,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+dur*1.8);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur*2);t+=dur*.8}}
 const ding=()=>tone(pick([[523,659,784],[587,740,880],[523,784,1047],[659,784,988],[440,554,659,880]]));
 const doux=()=>tone([330,262],'sine',.22,.1);
-const SY=window.speechSynthesis;let VOIX=null;
-const voix=()=>{if(!SY)return null;const v=SY.getVoices().filter(v=>/^fr/i.test(v.lang));return v.find(v=>/fr.FR/i.test(v.lang))||v[0]||null};
-if(SY)try{SY.addEventListener('voiceschanged',()=>{VOIX=voix()})}catch(e){}
+const SY=window.speechSynthesis;
+const voixFr=()=>{try{return SY?SY.getVoices().filter(v=>/^fr/i.test(v.lang)):[]}catch(e){return[]}};
+const voixPour=qui=>{const n=qui==='ours'?S.reglages.voixOurs:S.reglages.voixNarr,v=voixFr();return v.find(x=>x.name===n)||v.find(x=>/fr.FR/i.test(x.lang))||v[0]||null};
+if(SY)try{SY.addEventListener('voiceschanged',()=>{if($('#parent').classList.contains('on')&&!$('#vNarr'))parent()})}catch(e){}
 function dire(txt,qui){
  $$('.say').forEach(e=>e.textContent=txt);
  return new Promise(res=>{let fait=false;const fin=()=>{if(!fait){fait=true;res()}};const tm=setTimeout(fin,1000+txt.length*95);
   if(!SY)return;
-  try{SY.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';VOIX=VOIX||voix();if(VOIX)u.voice=VOIX;u.rate=qui==='ours'?1:.9;u.pitch=qui==='ours'?1.45:1;u.volume=S.reglages.volume;u.onend=()=>{clearTimeout(tm);fin()};SY.speak(u)}catch(e){}
+  try{SY.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';const V=voixPour(qui);if(V)u.voice=V;u.rate=qui==='ours'?1:.9;u.pitch=qui==='ours'?(S.reglages.aiguOurs||1.45):1;u.volume=S.reglages.volume;u.onend=()=>{clearTimeout(tm);fin()};SY.speak(u)}catch(e){}
  })}
 
 /* ---------- Dessins ---------- */
@@ -613,6 +615,13 @@ function parent(){
  <div class="row seg">${[10,15,20].map(d=>`<button data-act="duree" data-v="${d}" aria-pressed="${S.reglages.duree===d}">${d} min</button>`).join('')}</div>
  <p><label><input type="checkbox" id="anim" ${S.reglages.animReduites?'checked':''}> Animations réduites</label></p>
  <p><label for="volume">Volume des voix et des sons</label><input type="range" id="volume" min="0" max="1" step="0.1" value="${S.reglages.volume}"></p>
+ <h2>Voix</h2>
+ ${(()=>{const vs=voixFr();if(!vs.length)return '<p class="note">Aucune voix française détectée. Ouvrez le jeu dans Chrome, puis vérifiez dans les réglages Android : Système › Langues › Sortie de synthèse vocale (moteur Google, langue française, données vocales téléchargées).</p>';
+  const opts=cur=>vs.map(v=>`<option value="${esc(v.name)}"${v.name===cur?' selected':''}>${esc(v.name)}${v.localService?'':' (en ligne)'}</option>`).join('');
+  return `<p class="note">${vs.length} voix françaises sur cet appareil. Celles marquées « en ligne » ont besoin d’internet : préférez les autres.</p>
+  <p class="row"><label for="vNarr">Consignes</label><select id="vNarr">${opts(S.reglages.voixNarr)}</select><button class="btn sec" data-act="testV" data-q="narr">Écouter</button></p>
+  <p class="row"><label for="vOurs">Nounours</label><select id="vOurs">${opts(S.reglages.voixOurs)}</select><button class="btn sec" data-act="testV" data-q="ours">Écouter</button></p>
+  <p><label for="aigu">Voix de Nounours, plus grave ou plus aiguë</label><input type="range" id="aigu" min="0.8" max="2" step="0.05" value="${S.reglages.aiguOurs||1.45}"></p>`})()}
  <h2>Données</h2>
  <p class="row" id="resetRow"><button class="btn sec" data-act="reset">Effacer la progression</button></p>`;
  $('#prenom').value=S.profil.prenom;
@@ -628,11 +637,15 @@ const ACT={home:accueil,jouer:()=>jour().dodo?dire('Chut… Nounours dort. On re
  bonus:()=>{const j=jour();j.dodo=false;j.bonus+=5;save();parent()},
  reset:()=>{$('#resetRow').innerHTML='<span>Tout effacer pour ce profil ?</span><button class="btn danger" data-act="resetOk">Oui, effacer</button><button class="btn sec" data-act="parentR">Annuler</button>'},
  parentR:()=>parent(),
+ testV:b=>dire(b.dataset.q==='ours'?'Bonjour ! Moi, c’est Nounours. On va compter les poissons ?':'Combien y a-t-il de canards ? Touche le bon dé.',b.dataset.q),
  resetOk:()=>{S=fresh();save();document.body.classList.toggle('calme',false);accueil()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;ac();const f=ACT[b.dataset.act];if(f)f(b)});
 document.addEventListener('input',e=>{
  if(e.target.id==='prenom'){S.profil.prenom=e.target.value.trim().slice(0,20);save()}
  if(e.target.id==='volume'){S.reglages.volume=+e.target.value;save()}
+ if(e.target.id==='vNarr'){S.reglages.voixNarr=e.target.value;save()}
+ if(e.target.id==='vOurs'){S.reglages.voixOurs=e.target.value;save()}
+ if(e.target.id==='aigu'){S.reglages.aiguOurs=+e.target.value;save()}
  if(e.target.id==='anim'){S.reglages.animReduites=e.target.checked;document.body.classList.toggle('calme',S.reglages.animReduites);save()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&SY)try{SY.cancel()}catch(e){}});
 setInterval(()=>{if(!document.hidden&&$('#play').classList.contains('on'))jour().secondes+=5},5000);
