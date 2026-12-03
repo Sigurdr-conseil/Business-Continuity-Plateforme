@@ -17,7 +17,7 @@ Le risque n° 1 de la spécification est la production des contenus : illustrati
 
 1. **Illustrations codées plutôt que dessinées.** Nounours et ses objets sont en SVG vectoriel, chaque objet étant un calque posé sur des points d'attache (tête, yeux, cou, corps, main). Le prototype le démontre avec 9 objets. Rive et Spine supposent un animateur : on les retire du MVP.
 2. **Items générés par gabarits.** Plutôt que 300 items écrits un par un, chaque compétence est un gabarit paramétré en JSON (bornes, objets, nombre de choix). Chaque item reçoit un identifiant stable (`denombrer_5:4:poisson`), ce qui suffit à la répétition espacée. Le prototype couvre 7 compétences de cette façon.
-3. **Voix du parent.** Pour un enfant de 5 ans, votre voix vaut mieux qu'une voix de studio. Il faut prévoir une séance d'enregistrement d'environ 2 heures par monde, à partir d'un script de phrases fourni. En attendant, le prototype utilise la synthèse vocale d'Android.
+3. ~~Voix du parent.~~ Remplacé le 3 décembre 2026 au soir : plus aucune consigne audio (voir la dernière section).
 4. **Prototype web d'abord.** On teste le jeu avec l'enfant avant d'investir dans Flutter. La phase 1 est livrée sous forme de page web autonome (`prototype/index.html`).
 
 ## 3. Lecture : méthode syllabique, le son avant le nom
@@ -34,13 +34,24 @@ La spécification disait : « lettres prononcées par leur son ET leur nom ». C
 
 1. **Installation : directement sur le téléphone de l'enfant**, sans Google Play. On produira donc un APK signé avec notre propre clé, ciblant la dernière version d'Android. Pour l'installer, il suffira d'autoriser une fois l'installation d'applications inconnues pour le gestionnaire de fichiers. À vérifier au moment de l'installation : Google a annoncé que les applications installées hors du store devraient bientôt venir de développeurs vérifiés, avec un compte gratuit prévu pour les particuliers.
 2. **Appareil : un téléphone avec la dernière version d'Android.** Le format de référence est donc le téléphone en paysage. L'affichage tablette reste un bonus.
-3. **Voix : pas de voix de personnages de films.** On ne peut pas reproduire la voix d'un personnage sous licence ni celle de son interprète (droit d'auteur et droit de la personnalité sur la voix), même pour un usage familial. Options retenues, par ordre de préférence :
+3. **Voix : pas de voix de personnages de films.** *(Question close depuis : le jeu n'a plus aucune voix, voir la dernière section.)* On ne peut pas reproduire la voix d'un personnage sous licence ni celle de son interprète (droit d'auteur et droit de la personnalité sur la voix), même pour un usage familial. Options retenues, par ordre de préférence :
    - **Voix des parents.** C'est la plus rassurante pour l'enfant, et elle ne coûte rien.
    - **Voix de synthèse du téléphone.** L'espace parent permet de choisir une voix pour les consignes et une pour Nounours, et de régler la hauteur de celle de Nounours. Préférer les voix installées sur l'appareil à celles marquées « en ligne ».
    - **Personnage original.** Par exemple une « fée des neiges » propre au jeu, qui accueille l'enfant sur la Montagne Logique, interprétée par un parent.
 
 ## Ajouts du 3 décembre 2026 (soir)
 
-- **4 îles jouables au lieu d'une.** C'est votre demande. La Forêt des Lettres reste fermée tant que les sons ne sont pas enregistrés, puisque la voix de synthèse dit le nom des lettres.
+- **4 îles jouables au lieu d'une.** C'est votre demande. La Forêt des Lettres reste fermée (voir la section suivante).
 - **Nouvelle île de géographie, l'« Île du Tour du Monde ».** Elle n'existait pas dans la spécification. Elle s'appuie sur le domaine « Explorer le monde » du programme de maternelle (se repérer dans l'espace, découvrir des milieux, lire une représentation simple). Contenu : paysages, animaux et leur milieu, lecture d'une carte vue du dessus.
 - **Coût.** Chaque île ajoutée réutilise le même gabarit « toucher la bonne image » : il suffit d'ajouter des dessins et des données JSON, sans toucher au moteur.
+
+## Consignes 100 % visuelles (3 décembre 2026, fin de soirée)
+
+Votre demande : « des jeux sans consignes audio, tout doit pouvoir se faire uniquement sur le visuel ».
+
+- **Le principe de la spécification change.** « Consignes vocales » devient « consignes visuelles ». Il n'y a plus de voix (synthèse ou enregistrée) ni de texte pour l'enfant. Le jeu se joue son coupé ; seuls de petits carillons facultatifs restent.
+- **Ce qui remplace la voix.** Une carte « modèle » à côté de la scène (pictogramme ou exemple déjà réussi), une main animée qui montre les gestes, un but affiché sur le panier, et un bouton **?** qui remontre le tout.
+- **Les erreurs restent en trois temps.** Le modèle clignote, puis les mauvais choix sont grisés, puis la réponse est montrée : objets numérotés un par un, main sur la bonne réponse.
+- **Conséquence sur l'équipe.** La séance d'enregistrement des voix disparaît. Le coût se reporte sur le dessin des pictogrammes, qui restent du SVG codé.
+- **Conséquence sur la lecture.** La méthode retenue (le son des lettres, jamais leur nom) suppose de l'audio. Sans audio, la Forêt des Lettres ne peut proposer que des jeux visuels : retrouver la même lettre, associer majuscule et minuscule (ou script et cursive), recomposer un mot à partir d'un modèle. Elle reste fermée en attendant votre arbitrage.
+- **Ce qu'il faudra vérifier avec l'enfant.** Certaines notions sont plus abstraites sans mots : plus / moins, sur / sous, gauche / droite, saisons. Pendant le test, noter les exercices où l'enfant hésite devant le modèle.
