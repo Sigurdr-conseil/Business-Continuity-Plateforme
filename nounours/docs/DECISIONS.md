@@ -53,7 +53,7 @@ Votre demande : « des jeux sans consignes audio, tout doit pouvoir se faire uni
 - **Ce qui remplace la voix.** Une carte « modèle » à côté de la scène (pictogramme ou exemple déjà réussi), une main animée qui montre les gestes, un but affiché sur le panier, et un bouton **?** qui remontre le tout.
 - **Les erreurs restent en trois temps.** Le modèle clignote, puis les mauvais choix sont grisés, puis la réponse est montrée : objets numérotés un par un, main sur la bonne réponse.
 - **Conséquence sur l'équipe.** La séance d'enregistrement des voix disparaît. Le coût se reporte sur le dessin des pictogrammes, qui restent du SVG codé.
-- **Conséquence sur la lecture.** La méthode retenue (le son des lettres, jamais leur nom) suppose de l'audio. Sans audio, la Forêt des Lettres ne peut proposer que des jeux visuels : retrouver la même lettre, associer majuscule et minuscule (ou script et cursive), recomposer un mot à partir d'un modèle. Elle reste fermée en attendant votre arbitrage.
+- **Conséquence sur la lecture.** La méthode retenue (le son des lettres, jamais leur nom) suppose de l'audio. Sans audio, la Forêt des Lettres ne peut proposer que des jeux visuels : retrouver la même lettre, associer majuscule et minuscule (ou script et cursive), recomposer un mot à partir d'un modèle. Elle reste fermée en attendant votre arbitrage. (Mise à jour : ouverte le 3 décembre 2026 avec ces jeux visuels, voir la dernière section.)
 - **Ce qu'il faudra vérifier avec l'enfant.** Certaines notions sont plus abstraites sans mots : plus / moins, sur / sous, gauche / droite, saisons. Pendant le test, noter les exercices où l'enfant hésite devant le modèle.
 
 ## Plus de jeux et une difficulté progressive (3 décembre 2026, nuit)
@@ -66,3 +66,14 @@ Votre demande : « beaucoup plus de jeux et un niveau de difficulté plus élev�
 - **Écart à la spécification sur le passage de niveau.** La spécification demandait « 3 séries à 80 % et toutes les compétences à 80 ». Avec 9 jeux par niveau, il faudrait des dizaines de séries pour que chaque score atteigne 80. La règle devient : 3 séries d'affilée à 80 % et plus, et chaque jeu du niveau joué au moins une fois. Le retour en arrière se fait d'un seul niveau, après 2 séries d'affilée sous 40 % (au lieu d'un retour au niveau 1).
 - **Récompenses.** Avec 5 niveaux, chaque île donne 5 objets rares : ses 2 objets de base, puis leurs versions en or, puis une version magique (mêmes dessins, couleurs transformées).
 - **Ce qu'il faudra vérifier avec l'enfant.** Le rythme de montée (si l'enfant reste bloqué au même niveau plus d'une semaine, baisser le seuil à 70 %) et les jeux nouveaux pour lui (symétrie, tableau à double entrée, coder un déplacement), dont le modèle visuel est plus abstrait.
+
+## Ouverture de la Forêt des Lettres (3 décembre 2026)
+
+Votre demande : « fais aussi la forêt des lettres comme ça ».
+
+- **9 jeux visuels, 5 niveaux, même moteur que les autres îles.** Retrouver la même lettre, majuscule et minuscule, lettre intruse, chasse à la lettre, trier lettres et chiffres, écrire un mot avec un modèle, retrouver le même mot, lettre qui manque dans l'alphabet, lettre qui manque dans un mot. Détail dans le `README.md`.
+- **Aucun nom ni son de lettre.** L'enfant ne lit jamais « A » à voix haute et n'entend rien : il compare des formes. C'est compatible avec la méthode syllabique (le son est appris ailleurs, à l'école) et cela n'introduit pas le nom des lettres.
+- **La difficulté vient des lettres qui se ressemblent.** b d p q, m n u, E F, O Q C, puis les minuscules, puis la copie d'un modèle en minuscules vers des capitales au niveau 5.
+- **Les mots sont ceux que l'enfant voit déjà en image** (OURS, VACHE, TRAIN, SAPIN, MOUTON…), toujours accompagnés du dessin.
+- **Ce qui reste hors du jeu.** Les jeux de son (« quel mot commence par mmm ? »), les syllabes et la lecture attendent une décision sur l'audio. L'ordre d'introduction des lettres reste à caler sur celui de l'école.
+- **Ce qu'il faudra vérifier avec l'enfant.** La police des lettres dépend du téléphone (un « a » à une ou deux boucles) : à vérifier sur l'appareil, et prévoir une police scolaire embarquée dans la version Flutter.

@@ -1,6 +1,6 @@
 # Les aventures de Nounours
 
-Jeu éducatif hors ligne pour un enfant de 5 ans (Grande Section) : nombres, logique, découverte du monde et géographie, en sessions de 10 à 15 minutes. L'enfant gagne des objets pour habiller son ours, Nounours.
+Jeu éducatif hors ligne pour un enfant de 5 ans (Grande Section) : lettres, nombres, logique, découverte du monde et géographie, en sessions de 10 à 15 minutes. L'enfant gagne des objets pour habiller son ours, Nounours.
 
 **Aucune consigne audio.** Tout se comprend à l'image, son coupé : il n'y a ni voix ni texte à lire pour l'enfant.
 
@@ -9,7 +9,21 @@ Jeu éducatif hors ligne pour un enfant de 5 ans (Grande Section) : nombres, log
 
 ## Contenu du prototype
 
-4 îles sur 5 sont jouables. Chacune propose **9 jeux** et **5 niveaux de difficulté**, soit 36 jeux. Chaque île démarre avec 5 à 7 jeux ; les autres apparaissent aux niveaux suivants. Chaque jeu se durcit lui-même à chaque niveau : plus d'objets, plus de choix, des réponses plus proches les unes des autres.
+Les 5 îles sont jouables. Chacune propose **9 jeux** et **5 niveaux de difficulté**, soit 45 jeux. Chaque île démarre avec 5 à 7 jeux ; les autres apparaissent aux niveaux suivants. Chaque jeu se durcit lui-même à chaque niveau : plus d'objets, plus de choix, des réponses plus proches les unes des autres.
+
+**Forêt des Lettres** (jeux purement visuels : ni nom ni son de lettre)
+
+| Jeu | Dès le niveau | Du niveau 1 au niveau 5 |
+|---|---|---|
+| Retrouver la même lettre | 1 | capitales simples, 3 choix → minuscules qui se ressemblent (b d p q), 5 choix |
+| Majuscule et minuscule | 1 | lettres qui ont la même forme (O o, S s) → tout l'alphabet ; puis dans l'autre sens ; puis minuscules qui se ressemblent |
+| Lettre intruse | 1 | 3 lettres → 5 lettres très proches (E F, m n) |
+| Chasse à la lettre | 1 | colorier une lettre dans une grille 2×3 → 4×5, avec des lettres pièges |
+| Trier lettres et chiffres | 1 | lettres / chiffres → capitales / minuscules → 3 boîtes « Aa Bb Cc » avec des lettres proches |
+| Écrire un mot avec un modèle | 2 | mot de 3 à 5 lettres sous une image → 10 lettres, lettres pièges, modèle en minuscules à recopier en capitales |
+| Retrouver le même mot | 2 | 3 mots, une lettre changée → 5 mots, lettres inversées, en minuscules |
+| Lettre qui manque dans l'alphabet | 3 | A à F → tout l'alphabet, en minuscules |
+| Lettre qui manque dans un mot | 3 | dernière lettre → lettre du milieu, choix proches, modèle en minuscules |
 
 **Rivière des Nombres**
 
@@ -67,11 +81,9 @@ Jeu éducatif hors ligne pour un enfant de 5 ans (Grande Section) : nombres, log
 | Suivre un chemin fléché | 3 | 2 flèches sur 3×3 → 4 flèches sur 4×4 |
 | Coder un déplacement | 4 | choisir les flèches qui mènent le canard au drapeau (2 puis 3 flèches) |
 
-**Forêt des Lettres** : fermée.
-
 **Passage de niveau.** Une île monte d'un niveau après 3 séries d'affilée à 80 % ou plus de réussite du premier coup, à condition que chaque jeu du niveau ait été joué au moins une fois. Elle redescend d'un niveau après 2 séries d'affilée sous 40 %. Le niveau de chaque île s'affiche sur la carte (5 points dorés). Chaque niveau validé donne un objet rare de l'île : les 2 objets de base, puis leurs versions en or, puis une version magique.
 
-**Pourquoi la Forêt des Lettres reste fermée.** La méthode retenue apprend le son des lettres (« mmm »). Sans aucun audio, ce son ne peut pas être transmis. Cette île ne rouvrira qu'avec des jeux de lettres purement visuels (voir `docs/DECISIONS.md`).
+**Pourquoi aucun jeu de son.** La méthode retenue apprend le son des lettres (« mmm »). Sans audio, ce son ne peut pas être transmis : la Forêt des Lettres travaille donc la forme des lettres et des mots (discrimination visuelle, capitales et minuscules, copie). Les jeux de son attendent une décision sur l'audio (voir `docs/DECISIONS.md`).
 
 ## Comment l'enfant comprend sans voix
 
@@ -89,7 +101,7 @@ Chaque jeu a son modèle. Quelques exemples : tas d'objets → dé ou nombre (co
 
 **Autres éléments.**
 - **Exercices.** Six gabarits : toucher la bonne réponse ; toucher dans l'ordre ; colorier des cases ; glisser-déposer dans un panier ; trier dans plusieurs boîtes (toucher un objet le fait passer à la boîte suivante) ; mémoire (regarder, puis retrouver).
-- **Nounours.** Il est dessiné en SVG, avec 5 expressions et 29 objets superposables (9 communs, 20 rares, soit 5 par île).
+- **Nounours.** Il est dessiné en SVG, avec 5 expressions et 34 objets superposables (9 communs, 25 rares, soit 5 par île).
 - **Île conseillée.** Sur la carte, l'île qui brille est la moins jouée des 7 derniers jours.
 - **Sauvegarde.** La progression est enregistrée à la fin de chaque exercice, dans un format qui suit les tables SQLite prévues.
 

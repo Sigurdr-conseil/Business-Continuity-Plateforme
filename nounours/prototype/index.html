@@ -87,6 +87,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 .main[data-mode=comparer] .scene{grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
 .scene.mauve{background:radial-gradient(40% 14% at 30% 20%,#ffffff40,transparent),linear-gradient(#d9cef8,#a993ea 60%,#7b5cd6)}
 .scene.soleil{background:radial-gradient(40% 14% at 70% 20%,#ffffff70,transparent),linear-gradient(#fff6cf,#ffe58a 60%,#f5c242)}
+.scene.foret{background:radial-gradient(40% 14% at 30% 20%,#ffffff50,transparent),linear-gradient(#d8f3c8,#9fdc8a 60%,#5fb35a)}
 .scene.terre{background:radial-gradient(40% 14% at 30% 20%,#ffffff50,transparent),linear-gradient(#ffe8cc,#fbc58a 60%,#ee9a4f)}
 .scene.gal{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;align-items:center;justify-items:stretch}
 .gal .card.pic{aspect-ratio:var(--ar,1);max-height:100%}
@@ -210,6 +211,26 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .bar i.hi{background:#38b000}.bar i.lo{background:#ff8a3d}
 .scroll{overflow-x:auto}
 /* Nouveaux jeux : mises en page et pièces visuelles */
+.lettre-modele svg{max-height:220px}
+.cel.l{display:grid;place-items:center;padding:0;font-weight:900;font-size:clamp(20px,8vmin,40px);color:var(--ink);line-height:1}
+.cel.l[data-s="1"]{color:#fff}
+.motjeu{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:100%;min-height:0}
+.motimg{flex:1 1 0;min-height:40px;width:100%;display:grid;place-items:center}
+.motimg svg{height:100%;width:auto;max-width:100%;max-height:150px}
+.motc{font-weight:900;letter-spacing:.12em;font-size:clamp(22px,6vmin,40px);color:var(--ink);line-height:1.1}
+.motm{background:#fff;border-radius:14px;padding:6px 14px;box-shadow:0 4px 0 #d5c08f}
+.slots-mot{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.slots-mot span{width:clamp(28px,7vmin,44px);height:clamp(34px,8.5vmin,52px);border-radius:10px;background:#ffffffc0;border:3px solid #fff;display:grid;place-items:center;font-weight:900;font-size:clamp(18px,5vmin,32px);color:var(--ink)}
+.slots-mot span.plein{background:#dcf7cf;border-color:#38b000}
+.slots-mot span.trou{border:3px dashed var(--orange);background:#fff7ef;color:var(--orange)}
+.slots-mot span.trou.revele{border:3px solid #38b000;background:#dcf7cf;color:var(--ink)}
+.tuiles{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.card.tuile{min-height:0;width:clamp(44px,11vmin,62px);height:clamp(48px,12vmin,66px);padding:0;font-weight:900;font-size:clamp(24px,7vmin,36px);border-radius:14px}
+.card.tuile.fait{opacity:.25;background:var(--paper);box-shadow:none}
+.card.mot .motc{font-size:clamp(19px,6vmin,32px);letter-spacing:.04em}
+.zone .th.lt{width:clamp(50px,14vmin,76px)}
+.bac .th.lt{width:clamp(40px,10vmin,60px)}
+
 .main[data-mode=colorier]{grid-template-columns:var(--mc) minmax(0,1fr) minmax(0,1.15fr)}
 .main[data-mode=trier]{grid-template-columns:var(--mc) minmax(0,1fr) minmax(0,1.2fr)}
 .main[data-mode=memoire],.main[data-mode=calcul]{grid-template-columns:var(--mc) minmax(0,1.4fr) minmax(0,1fr)}
@@ -381,12 +402,19 @@ button.cel{box-shadow:0 3px 0 #b8c4d3}
 
 <script type="application/json" id="contenu">
 {
- "version": "0.3.0",
+ "version": "0.4.0",
  "mondes": [
   {
    "id": "lettres",
    "nom": "Forêt des Lettres",
-   "actif": false
+   "actif": true,
+   "dit": "la forêt",
+   "f": true,
+   "fond": "foret",
+   "rares": [
+    "mortier",
+    "livre"
+   ]
   },
   {
    "id": "riviere",
@@ -672,6 +700,256 @@ button.cel{box-shadow:0 3px 0 #b8c4d3}
   "automne": "en automne"
  },
  "competences": [
+  {
+   "id": "memelettre",
+   "monde": "lettres",
+   "nom": "Retrouver la même lettre",
+   "type": "memelettre",
+   "gabarit": "toucher",
+   "niveaux": {
+    "1": {
+     "casse": "maj",
+     "jeu": "simple",
+     "nbChoix": 3
+    },
+    "2": {
+     "jeu": "tout",
+     "nbChoix": 4
+    },
+    "3": {
+     "casse": "min"
+    },
+    "4": {
+     "proche": true,
+     "casse": "maj"
+    },
+    "5": {
+     "casse": "min",
+     "nbChoix": 5
+    }
+   }
+  },
+  {
+   "id": "majmin",
+   "monde": "lettres",
+   "nom": "Majuscule et minuscule",
+   "type": "majmin",
+   "gabarit": "toucher",
+   "niveaux": {
+    "1": {
+     "jeu": "pareil",
+     "nbChoix": 3
+    },
+    "2": {
+     "jeu": "tout"
+    },
+    "3": {
+     "nbChoix": 4
+    },
+    "4": {
+     "inverse": true
+    },
+    "5": {
+     "inverse": false,
+     "proche": true
+    }
+   }
+  },
+  {
+   "id": "intruslettre",
+   "monde": "lettres",
+   "nom": "Lettre intruse",
+   "type": "intruslettre",
+   "gabarit": "toucher",
+   "niveaux": {
+    "1": {
+     "n": 3,
+     "casse": "maj"
+    },
+    "2": {
+     "n": 4
+    },
+    "3": {
+     "casse": "min"
+    },
+    "4": {
+     "proche": true,
+     "casse": "maj"
+    },
+    "5": {
+     "casse": "min",
+     "n": 5
+    }
+   }
+  },
+  {
+   "id": "chasse",
+   "monde": "lettres",
+   "nom": "Chasse à la lettre",
+   "type": "chasse",
+   "gabarit": "colorier",
+   "niveaux": {
+    "1": {
+     "l": 2,
+     "c": 3,
+     "casse": "maj"
+    },
+    "2": {
+     "l": 3,
+     "c": 3
+    },
+    "3": {
+     "c": 4,
+     "casse": "min"
+    },
+    "4": {
+     "l": 4,
+     "c": 4,
+     "proche": true,
+     "casse": "maj"
+    },
+    "5": {
+     "c": 5,
+     "casse": "min"
+    }
+   }
+  },
+  {
+   "id": "trilettres",
+   "monde": "lettres",
+   "nom": "Trier lettres et chiffres",
+   "type": "trilettres",
+   "gabarit": "trier",
+   "niveaux": {
+    "1": {
+     "critere": "type",
+     "bacs": 2,
+     "n": 4
+    },
+    "2": {
+     "n": 6
+    },
+    "3": {
+     "critere": "casse"
+    },
+    "4": {
+     "critere": "lettre",
+     "n": 6
+    },
+    "5": {
+     "bacs": 3,
+     "n": 9,
+     "proche": true
+    }
+   }
+  },
+  {
+   "id": "motmodele",
+   "monde": "lettres",
+   "nom": "Écrire un mot avec un modèle",
+   "type": "motmodele",
+   "gabarit": "ordre",
+   "niveaux": {
+    "2": {
+     "max": 5,
+     "min": 3,
+     "extra": 0
+    },
+    "3": {
+     "max": 6,
+     "extra": 2
+    },
+    "4": {
+     "max": 7,
+     "min": 5
+    },
+    "5": {
+     "max": 10,
+     "extra": 3,
+     "casse": "min"
+    }
+   }
+  },
+  {
+   "id": "memmot",
+   "monde": "lettres",
+   "nom": "Retrouver le même mot",
+   "type": "memmot",
+   "gabarit": "toucher",
+   "niveaux": {
+    "2": {
+     "max": 5,
+     "nbChoix": 3,
+     "var": "lettre"
+    },
+    "3": {
+     "max": 6,
+     "nbChoix": 4,
+     "var": [
+      "lettre",
+      "ordre"
+     ]
+    },
+    "4": {
+     "max": 7,
+     "proche": true
+    },
+    "5": {
+     "casse": "min",
+     "nbChoix": 5
+    }
+   }
+  },
+  {
+   "id": "alphabet",
+   "monde": "lettres",
+   "nom": "Lettre qui manque dans l’alphabet",
+   "type": "alphabet",
+   "gabarit": "toucher",
+   "niveaux": {
+    "3": {
+     "max": "F",
+     "len": 4,
+     "nbChoix": 3
+    },
+    "4": {
+     "max": "P",
+     "len": 5,
+     "nbChoix": 4,
+     "trou": "milieu"
+    },
+    "5": {
+     "max": "Z",
+     "casse": "min",
+     "nbChoix": 5
+    }
+   }
+  },
+  {
+   "id": "lettremanque",
+   "monde": "lettres",
+   "nom": "Lettre qui manque dans un mot",
+   "type": "lettremanque",
+   "gabarit": "toucher",
+   "niveaux": {
+    "3": {
+     "trou": "fin",
+     "nbChoix": 3,
+     "max": 5
+    },
+    "4": {
+     "trou": "milieu",
+     "nbChoix": 4,
+     "max": 6,
+     "proche": true
+    },
+    "5": {
+     "max": 7,
+     "casse": "min",
+     "nbChoix": 5
+    }
+   }
+  },
   {
    "id": "denombrer",
    "monde": "riviere",
@@ -1931,6 +2209,24 @@ button.cel{box-shadow:0 3px 0 #b8c4d3}
    "rarete": "rare",
    "vb": "146 136 54 64",
    "svg": "<path d='M168 196 L168 184' stroke='#8f5826' stroke-width='5'/><path d='M152 182 Q172 196 192 182' stroke='#ffc531' stroke-width='4' fill='none'/><circle cx='172' cy='162' r='22' fill='#3a86ff'/><path d='M160 150 Q170 144 176 152 Q172 160 162 158Z M174 166 Q186 160 190 170 Q182 180 176 176Z M156 168 Q162 166 164 172 Q158 176 156 172Z' fill='#38b000'/><ellipse cx='164' cy='152' rx='5' ry='8' fill='#fff' opacity='.35'/>"
+  },
+  {
+   "id": "mortier",
+   "nom": "le chapeau de diplômé de la forêt",
+   "poss": "mon chapeau de diplômé",
+   "emplacement": "tete",
+   "rarete": "rare",
+   "vb": "44 2 112 64",
+   "svg": "<path d='M72 30 Q72 50 100 52 Q128 50 128 30Z' fill='#24406b'/><path d='M48 26 L100 8 L152 26 L100 44Z' fill='#1d3557'/><path d='M100 26 L140 32 L142 54' stroke='#ffd23f' stroke-width='3' fill='none'/><circle cx='142' cy='57' r='4.5' fill='#ffd23f'/><circle cx='100' cy='26' r='3' fill='#ffd23f'/>"
+  },
+  {
+   "id": "livre",
+   "nom": "le livre de la forêt",
+   "poss": "mon livre",
+   "emplacement": "main",
+   "rarete": "rare",
+   "vb": "146 140 60 62",
+   "svg": "<g transform='rotate(-12 176 176)'><rect x='152' y='154' width='48' height='38' rx='4' fill='#2f8f4e'/><rect x='156' y='157' width='40' height='31' rx='2' fill='#fff'/><path d='M176 157 V188' stroke='#2f8f4e' stroke-width='3'/><path d='M160 165h12M160 171h12M160 177h9M180 165h12M180 171h12M180 177h9' stroke='#9aa8b8' stroke-width='2'/><text x='166' y='186' font-size='9' font-weight='800' fill='#e63946'>A</text><text x='184' y='186' font-size='9' font-weight='800' fill='#3a86ff'>b</text></g>"
   }
  ]
 }
@@ -2330,6 +2626,77 @@ const JX={
   mod:()=>{const c=(x,y)=>`<rect x="${x}" y="${y}" width="24" height="24" rx="4" fill="#fff" stroke="#cfd8e3" stroke-width="2"/>`;let g='';for(let j=0;j<3;j++)g+=c(4+j*26,38);const fl=d=>fleche(d).replace(/<\/?svg[^>]*>/g,'');return VB(g+U('canard',6,40,20)+SV(56,38,24,24,'0 0 100 100',DRAPEAU.replace(/<\/?svg[^>]*>/g,''))+OKB(92,30,66,40)+SV(96,34,30,30,'0 0 40 40',fl('droite'))+SV(124,34,30,30,'0 0 40 40',fl('droite')))}}
 };
 
+/* ---------- Forêt des Lettres : jeux de lettres 100 % visuels ----------
+   Aucun nom ni son de lettre : on compare des formes (même lettre, majuscule et minuscule, mots identiques, copie d'un mot modèle). */
+const ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const SIMPLES='AEIOULMRST'.split(''),PAREILLES='COSUVWXZPK'.split('');
+const PROCHES={maj:[['E','F'],['O','Q','C'],['P','R','B'],['M','N','W'],['V','W','Y'],['I','L','T']],min:[['b','d','p','q'],['m','n','u','h'],['i','j','l'],['f','t'],['a','o','e'],['v','w','y']]};
+const cas=(l,c)=>c==='min'?l.toLowerCase():l;
+const LET=(l,c='#1d3557')=>S100(`<text x="50" y="76" text-anchor="middle" font-size="76" font-weight="800" fill="${c}">${l}</text>`);
+const TX=(x,y,l,s=58,c='#1d3557')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="800" fill="${c}">${l}</text>`;
+const MOTS_IMG={OURS:()=>ours('content',[]),VACHE:()=>ani('vache'),CRABE:()=>ani('crabe'),POMME:()=>svgU('pomme'),TRAIN:()=>S100(VEHI.train),AVION:()=>S100(VEHI.avion),SAPIN:()=>S100(VUE.sapin[0]),TABLE:()=>S100(VUE.table[0]),
+ PIGEON:()=>ani('pigeon'),MOUTON:()=>ani('mouton'),RENARD:()=>ani('renard'),PHOQUE:()=>ani('phoque'),CANARD:()=>svgU('canard'),BATEAU:()=>S100(VEHI.bateau),MAISON:()=>S100(VUE.maison[0]),
+ POISSON:()=>svgU('poisson'),DAUPHIN:()=>ani('dauphin'),MANCHOT:()=>ani('manchot'),CHAMEAU:()=>ani('chameau'),VOITURE:()=>S100(VEHI.voiture),GRENOUILLE:()=>svgU('grenouille')};
+const motsMax=(max,min=3)=>Object.keys(MOTS_IMG).filter(w=>w.length<=max&&w.length>=min);
+const motHTML=w=>`<span class="motc">${w}</span>`;
+const motScene=(w,modele,bas='')=>`<div class="motjeu"><div class="motimg">${MOTS_IMG[w]()}</div><div class="motm">${motHTML(modele)}</div>${bas}</div>`;
+function choixLettres(k,n){const c=k.casse==='min'?'min':'maj';
+ if(k.proche){const g=pick(PROCHES[c]),t=pick(g),rest=shuffle(ABC.map(x=>cas(x,c)).filter(x=>!g.includes(x)));return{t,ch:shuffle([t,...[...shuffle(g.filter(x=>x!==t)),...rest].slice(0,n-1)])}}
+ const pool=(k.jeu==='simple'?SIMPLES:ABC).map(x=>cas(x,c)),t=pick(pool);return{t,ch:parmi(t,pool,n)}}
+const CASE=(x,y,l,on)=>`<rect x="${x}" y="${y}" width="28" height="28" rx="5" fill="${on?'#3a86ff':'#fff'}" stroke="#cfd8e3" stroke-width="2"/>`+TX(x+14,y+22,l,20,on?'#fff':'#1d3557');
+Object.assign(JX,{
+ memelettre:{fab(k){const{t,ch}=choixLettres(k,k.nbChoix);return{rep:t,cle:t,mode:'large',scene:`<div class="animal lettre-modele">${LET(t)}</div>`,cartes:ch.map(x=>cv(x,LET(x),'')),consigne:'Trouve la même lettre.'}},
+  mod:it=>{const e=cas('R',it.k.casse);return VB(TX(34,70,e)+FL()+OKB(96,14,60,72)+TX(126,70,e))}},
+ majmin:{fab(k){const n=k.nbChoix;let T,ch;
+   if(k.proche){const g=pick(PROCHES.min),m=pick(g);T=m.toUpperCase();ch=shuffle([m,...[...shuffle(g.filter(x=>x!==m)),...shuffle('aeorsc'.split('').filter(x=>!g.includes(x)))].slice(0,n-1)])}
+   else{const pool=k.jeu==='pareil'?PAREILLES:ABC;T=pick(pool);ch=parmi(T.toLowerCase(),pool.map(x=>x.toLowerCase()),n)}
+   if(k.inverse)return{rep:T,cle:'i'+T,inv:true,mode:'large',scene:`<div class="animal lettre-modele">${LET(T.toLowerCase())}</div>`,cartes:ch.map(x=>cv(x.toUpperCase(),LET(x.toUpperCase()),'')),consigne:'Trouve la grande lettre qui va avec.'};
+   return{rep:T.toLowerCase(),cle:T,mode:'large',scene:`<div class="animal lettre-modele">${LET(T)}</div>`,cartes:ch.map(x=>cv(x,LET(x),'')),consigne:'Trouve la petite lettre qui va avec.'}},
+  mod:it=>it.inv?VB(TX(34,70,'a')+FL()+OKB(96,14,60,72)+TX(126,70,'A')):VB(TX(34,70,'A')+FL()+OKB(96,14,60,72)+TX(126,70,'a'))},
+ intruslettre:{fab(k){const c=k.casse==='min'?'min':'maj',n=k.n;let a,b;
+   if(k.proche)[a,b]=shuffle(pick(PROCHES[c]));else[a,b]=shuffle(ABC.map(x=>cas(x,c)));
+   return{rep:'x',cle:a+b+n,cartes:shuffle([...Array.from({length:n-1},(_,i)=>cv('a'+i,LET(a),'')),cv('x',LET(b),'')]),consigne:'Quelle lettre n’est pas comme les autres ?'}},
+  mod:()=>VB(TX(20,64,'O',40)+TX(56,64,'O',40)+'<circle cx="96" cy="50" r="25" fill="#dcf7cf" stroke="#38b000" stroke-width="4"/>'+TX(96,64,'X',40)+TX(136,64,'O',40))},
+ chasse:{fab(k){const c=k.casse==='min'?'min':'maj',N=k.l*k.c,nb=rnd(2,Math.min(4,Math.floor(N/3)));let t,aut;
+   if(k.proche){const g=pick(PROCHES[c]);t=pick(g);aut=[...g.filter(x=>x!==t),...shuffle(ABC.map(x=>cas(x,c)).filter(x=>!g.includes(x))).slice(0,2)]}
+   else{const pool=ABC.map(x=>cas(x,c));t=pick(pool);aut=shuffle(pool.filter(x=>x!==t)).slice(0,4)}
+   const L=shuffle([...Array(nb).fill(t),...Array.from({length:N-nb},()=>pick(aut))]);
+   return{tpl:'colorier',cle:t+'|'+L.join(''),mode:'colorier',sideCls:'colorier',scene:`<div class="animal lettre-modele">${LET(t)}</div>`,side:`<div class="grille" style="--c:${k.c};--l:${k.l}">${L.map((x,i)=>`<button class="cel l" data-act="cel" data-s="0" data-t="${x===t?1:0}" aria-label="case ${i+1}">${x}</button>`).join('')}</div>`+VALIDER(),consigne:'Colorie toutes les cases qui ont cette lettre.'}},
+  mod:()=>VB(TX(22,68,'A',48)+FL(46)+OKB(78,12,72,76)+CASE(84,18,'A',1)+CASE(116,18,'M',0)+CASE(84,52,'R',0)+CASE(116,52,'A',1))},
+ trilettres:{fab(k){const cr=k.critere,B=k.bacs;let cats,its,lab;
+   const tuileL=(l,cat)=>`<svg class="th lt" data-c="${cat}" viewBox="0 0 100 100" style="--r:${rnd(-8,8)}deg" aria-hidden="true"><rect x="8" y="8" width="84" height="84" rx="18" fill="#fffaf0" stroke="#d5c08f" stroke-width="4"/>${TX(50,74,l,60)}</svg>`;
+   if(cr==='type'){const LP='ACDEFHKLMNPRTUVXY'.split('');cats=['lettre','chiffre'];its=Array.from({length:k.n},(_,i)=>i%2?[String(rnd(1,9)),'chiffre']:[pick(LP),'lettre']);lab={lettre:'AB',chiffre:'12'}}
+   if(cr==='casse'){const LP='ABDEFGHLMNQRT'.split('');cats=['maj','min'];its=Array.from({length:k.n},(_,i)=>{const l=pick(LP);return i%2?[l.toLowerCase(),'min']:[l,'maj']});lab={maj:'AB',min:'ab'}}
+   if(cr==='lettre'){cats=k.proche?shuffle(pick(PROCHES.maj.filter(g=>g.length>=B))).slice(0,B):shuffle(ABC).slice(0,B);its=Array.from({length:k.n},(_,i)=>{const L=cats[i%B];return[Math.random()<.5?L:L.toLowerCase(),L]});lab=Object.fromEntries(cats.map(L=>[L,L+L.toLowerCase()]))}
+   const etq=s=>S100(TX(50,68,s,s.length>1?46:60));
+   return{tpl:'trier',zones:['src',...cats.map((_,i)=>'b'+i)],critere:cr,cle:`${cr}|${cats.join('.')}|${k.n}`,mode:'trier',sideCls:'tri',scene:`<div class="zone" id="src">${shuffle(its).map(([l,c])=>tuileL(l,c)).join('')}</div>`,side:cats.map((c,i)=>`<div class="zone bac" id="b${i}" data-c="${c}"><span class="etiq">${etq(lab[c])}</span></div>`).join('')+VALIDER(),consigne:'Range chaque lettre dans sa boîte.'}},
+  mod:it=>{const[a,b,la,lb]=it.critere==='type'?['A','3','AB','12']:it.critere==='casse'?['B','b','AB','ab']:['A','b','Aa','Bb'];
+   const bac=(y,l)=>`<rect x="104" y="${y}" width="52" height="40" rx="10" fill="#fff" stroke="#9aa8b8" stroke-width="3" stroke-dasharray="6 4"/>`+TX(130,y+28,l,22);
+   return VB(TX(22,38,a,34)+TX(22,88,b,34)+'<path d="M42 26L92 26M42 72L92 72" stroke="#1d3557" stroke-width="4" stroke-linecap="round"/><path d="M84 18l10 8-10 8M84 64l10 8-10 8" stroke="#1d3557" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+bac(6,la)+bac(52,lb))}},
+ alphabet:{fab(k){const c=k.casse==='min'?'min':'maj',maxI=ABC.indexOf(k.max),len=k.len,s=rnd(0,maxI-len+1),seq=ABC.slice(s,s+len).map(x=>cas(x,c)),h=k.trou==='milieu'?rnd(1,len-2):len-1,rep=seq[h];
+   const S=new Set([rep]);let g=0;while(S.size<k.nbChoix&&g++<80){const j=s+h+pick([-3,-2,-1,1,2,3]);if(j>=0&&j<26)S.add(cas(ABC[j],c))}
+   return{rep,cle:seq.join('')+'|'+h,h,mode:'suite',scene:`<div class="seq nums" style="--n:${len}">${seq.map((x,i)=>i===h?'<div class="trou">?</div>':`<div>${x}</div>`).join('')}</div>`,cartes:shuffle([...S]).map(x=>cv(x,`<span class="num">${x}</span>`,'',null,'txt')),consigne:'Quelle lettre manque ?'}},
+  mod:it=>{const hi=it.h===0?-1:it.h<it.k.len-1?2:3;return VB(['A','B','C','D'].map((x,i)=>numT(6+i*38,34,cas(x,it.k.casse),i===hi)).join(''))}},
+ motmodele:{fab(k){const w=pick(motsMax(k.max,k.min||3)),L=w.split(''),extra=shuffle(ABC.filter(x=>!L.includes(x))).slice(0,k.extra||0),tiles=shuffle([...L,...extra]);
+   const bas=`<div class="slots-mot" id="mot">${L.map(()=>'<span></span>').join('')}</div><div class="tuiles">${tiles.map(x=>`<button class="card tuile" data-act="rep" data-v="${x}" aria-label="${x}">${x}</button>`).join('')}</div>`;
+   return{tpl:'ordre',ordre:L,mot:w,cle:w,mode:'seul',scene:motScene(w,k.casse==='min'?w.toLowerCase():w,bas),consigne:'Écris le même mot avec les lettres.'}},
+  mod:()=>{const s=(x,l)=>`<rect x="${x}" y="58" width="26" height="30" rx="6" fill="${l?'#dcf7cf':'#fff'}" stroke="${l?'#38b000':'#cfd8e3'}" stroke-width="2.5"/>`+(l?TX(x+13,81,l,22):'');
+   return VB('<rect x="30" y="8" width="100" height="38" rx="9" fill="#fff" stroke="#d5c08f" stroke-width="2.5"/>'+TX(80,37,'LUNE',26)+s(28,'L')+s(58,'U')+s(88,'')+s(118,''))}},
+ memmot:{fab(k){const w=pick(motsMax(k.max)),f=x=>k.casse==='min'?x.toLowerCase():x;
+   const variante=()=>{const a=w.split(''),i=rnd(0,a.length-1),typ=lst(k.var||'lettre');
+    if(typ==='ordre'&&a.length>2){const j=i<a.length-1?i+1:i-1;[a[i],a[j]]=[a[j],a[i]]}
+    else{const g=k.proche&&PROCHES.maj.find(g=>g.includes(a[i]));a[i]=pick((g||ABC).filter(x=>x!==a[i]))}return a.join('')};
+   const S=new Set([w]);let g=0;while(S.size<k.nbChoix&&g++<100){const v=variante();if(v!==w)S.add(v)}
+   return{rep:f(w),cle:w,mode:'large',scene:motScene(w,w),cartes:shuffle([...S]).map(x=>cv(f(x),motHTML(f(x)),'',null,'txt mot')),consigne:'Trouve le même mot.'}},
+  mod:()=>VB('<rect x="2" y="30" width="66" height="36" rx="8" fill="#fff" stroke="#d5c08f" stroke-width="2.5"/>'+TX(35,57,'LUNE',20)+FL(70)+OKB(94,26,64,44)+TX(126,57,'LUNE',20))},
+ lettremanque:{fab(k){const w=pick(motsMax(k.max,4)),L=w.split(''),h=k.trou==='fin'?L.length-1:rnd(1,L.length-2),rep=L[h];
+   const g=k.proche&&PROCHES.maj.find(g=>g.includes(rep)),S=new Set([rep]);for(const x of [...shuffle(g||[]),...shuffle(ABC)])if(S.size<k.nbChoix)S.add(x);
+   const bas=`<div class="slots-mot">${L.map((x,i)=>`<span class="${i===h?'trou':''}">${i===h?'?':x}</span>`).join('')}</div>`;
+   return{rep,cle:w+'|'+h,mode:'large',scene:motScene(w,k.casse==='min'?w.toLowerCase():w,bas),cartes:shuffle([...S]).map(x=>cv(x,`<span class="num">${x}</span>`,'',null,'txt')),consigne:'Quelle lettre manque ?'}},
+  mod:()=>{const s=(x,l,q)=>`<rect x="${x}" y="56" width="26" height="30" rx="6" fill="${q?'#fff7ef':'#fff'}" stroke="${q?'#ff8a3d':'#cfd8e3'}" stroke-width="2.5"${q?' stroke-dasharray="5 4"':''}/>`+TX(x+13,79,l,20,q?'#ff8a3d':'#1d3557');
+   return VB('<rect x="30" y="6" width="100" height="38" rx="9" fill="#fff" stroke="#d5c08f" stroke-width="2.5"/>'+TX(80,35,'LUNE',26)+s(28,'L')+s(58,'U')+s(88,'?',1)+s(118,'E'))}}
+});
+
 /* ---------- La main qui montre ---------- */
 const MAIN='<svg viewBox="0 0 60 72" aria-hidden="true"><path d="M22 8a6 6 0 0 1 12 0v24a6 6 0 0 1 11 1a6 6 0 0 1 10 4v15c0 10-7 18-16 18h-8c-7 0-11-3-15-9L5 44a6 6 0 0 1 10-7l7 7z" fill="#fff" stroke="#1d3557" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 33v10M45 35v9" stroke="#1d3557" stroke-width="3" stroke-linecap="round"/></svg>';
 const centre=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r]};
@@ -2465,9 +2832,11 @@ function memoire(it){
 function majSlots(){const z=$('#slots');if(!z)return;const it=G.it,n=$('#dst').children.length,c=it.cible;z.innerHTML=`<b class="but">${it.but==='de'?de(c):c}</b>`+(G.indice?Array.from({length:Math.max(n,c)},(_,i)=>`<i class="${i<c?(i<n?'plein':''):'trop'}"></i>`).join(''):'')}
 function griser(b){const it=G.it;
  if(it.type==='comparer'){if(it.chiffres)$$('#scene .card').forEach((c,i)=>{if(!c.querySelector('.pts'))c.insertAdjacentHTML('beforeend',`<span class="pts">${'<i></i>'.repeat([it.a,it.b][i])}</span>`)});else badges();return}
- if(it.tpl==='ordre'){guide($$('#play [data-act=rep]').find(c=>c.dataset.v===it.ordre[G.k]));return}
+ if(it.tpl==='ordre'){guide(suivant());return}
  const faux=$$('#play [data-act=rep]').filter(c=>c.dataset.v!==String(it.rep)),garde=faux.length>1?pick(faux.filter(c=>c!==b)):null;
  faux.forEach(c=>{if(c!==garde)c.classList.add('off')})}
+const suivant=()=>$$('#play [data-act=rep]:not(.fait)').find(c=>c.dataset.v===G.it.ordre[G.k]);
+function poser(b){const it=G.it;b.classList.add('fait');if(it.mot){const s=$$('#mot>span')[G.k];if(s){s.textContent=b.dataset.v;s.classList.add('plein')}}else b.insertAdjacentHTML('beforeend',`<span class="badge">${G.k+1}</span>`);G.k++}
 function badges(){const it=G.it;if($('#scene .badge'))return;$$('#scene .card').forEach((c,i)=>c.insertAdjacentHTML('beforeend',`<span class="badge">${[it.a,it.b][i]}</span>`))}
 async function montrer(g){
  const it=G.it;
@@ -2480,9 +2849,10 @@ async function montrer(g){
   return}
  if(it.tpl==='colorier'){for(const c of $$('#play .cel[data-act=cel]')){if(g!==gen)return;c.classList.remove('faux');if(c.dataset.s!==c.dataset.t){c.dataset.s=c.dataset.t;c.classList.add('hl');pop();await attendre(260)}}return}
  if(it.tpl==='trier'){for(const t of $$('#play .zone .th')){if(g!==gen)return;t.classList.remove('faux');const z=$(`.bac[data-c="${t.dataset.c}"]`);if(z&&t.parentElement!==z){z.appendChild(t);t.classList.add('hl');pop();await attendre(380)}}return}
- if(it.tpl==='ordre'){while(G.k<it.ordre.length){if(g!==gen)return;const c=$$('#play [data-act=rep]').find(c=>c.dataset.v===it.ordre[G.k]);c.classList.add('fait');c.insertAdjacentHTML('beforeend',`<span class="badge">${G.k+1}</span>`);G.k++;pop();await attendre(600)}return}
+ if(it.tpl==='ordre'){while(G.k<it.ordre.length){if(g!==gen)return;poser(suivant());pop();await attendre(it.mot?450:600)}return}
  const c=$$('#play [data-act=rep]').find(c=>c.dataset.v===String(it.rep));
  if(it.tpl==='memoire'){const tr=$('#scene .mem .trou');if(tr){tr.innerHTML=IMG(it.rep);tr.classList.add('revele')}}
+ const tm=$('#scene .slots-mot .trou');if(tm){tm.textContent=it.rep;tm.classList.add('revele')}
  if(it.type==='compter'){const els=$$('#scene .th');for(let i=0;i<els.length;i++){if(g!==gen)return;els[i].classList.add('hl');numero(els[i],i+1);pop();await attendre(it.n>10?280:it.n>6?420:600)}}
  if(it.type==='de'&&c&&!c.querySelector('.num')){c.classList.add('win');const els=[...c.querySelectorAll('.th')];for(let i=0;i<els.length;i++){if(g!==gen)return;numero(els[i],i+1);pop();await attendre(450)}}
  if(it.type==='comparer'&&!it.chiffres)badges();
@@ -2497,7 +2867,7 @@ async function repondre(b){
  if(!G||G.verrou)return;
  const it=G.it,v=b.dataset.v;
  if(it.tpl==='ordre'){if(b.classList.contains('fait'))return;
-  if(v===it.ordre[G.k]){b.classList.add('fait');b.insertAdjacentHTML('beforeend',`<span class="badge">${G.k+1}</span>`);G.k++;pop();nettoie();if(G.k===it.ordre.length)return reussite(null);return}}
+  if(v===it.ordre[G.k]){poser(b);pop();nettoie();if(G.k===it.ordre.length)return reussite(null);return}}
  else if(v===String(it.rep))return reussite(b);
  faute(b);
  if(it.type==='compter'&&it.k.choix==='chiffre'&&!b.querySelector('.pts'))b.insertAdjacentHTML('beforeend',`<span class="pts">${'<i></i>'.repeat(+v)}</span>`);
@@ -2642,7 +3012,7 @@ function parent(){
  const diff=Object.entries(S.items).filter(([,h])=>h.echecs>0).sort((a,b)=>b[1].echecs-a[1].echecs).slice(0,6);
  $('#pp').innerHTML=`
  <div class="row" style="justify-content:space-between"><h1>Espace parent</h1><button class="btn sec" data-act="home">Retour au jeu</button></div>
- <p class="note">Prototype · 4 îles jouables (nombres, logique, découverte, géographie), 9 jeux par île et 5 niveaux de difficulté progressifs. Toutes les consignes sont visuelles : aucune voix, le jeu se joue son coupé. La progression est enregistrée dans ce navigateur, sur cet appareil uniquement.</p>
+ <p class="note">Prototype · 5 îles jouables (lettres, nombres, logique, découverte, géographie), 9 jeux par île et 5 niveaux de difficulté progressifs. Toutes les consignes sont visuelles : aucune voix, le jeu se joue son coupé. La progression est enregistrée dans ce navigateur, sur cet appareil uniquement.</p>
  <div class="kpi">
   <div>Temps de jeu aujourd’hui<b>${Math.round(j.secondes/60)} / ${S.reglages.duree+j.bonus} min</b></div>
   <div>Réussite du premier coup<b>${taux==null?'–':taux+' %'}</b><span class="note">5 dernières séries</span></div>
