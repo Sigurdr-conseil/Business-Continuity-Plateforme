@@ -167,10 +167,14 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--ink);outline-of
 .chambre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;padding:0 16px 16px;min-height:0}
 .chambre .heros{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:0;background:radial-gradient(48% 9% at 50% 94%,#7fb7e8 0 96%,transparent 100%)}
 .chambre .heros .ours{height:min(100%,420px);width:auto;max-width:100%}
-#tourne{display:none;position:fixed;inset:0;z-index:999;place-items:center;background:linear-gradient(#bde3ff,#7fbff5)}
-#tourne svg{width:min(70vw,320px)}
+#tourne{display:none;position:fixed;inset:0;z-index:999;place-content:center;justify-items:center;gap:24px;border:0;padding:0;width:100%;background:linear-gradient(#bde3ff,#7fbff5)}
+#tourne .go{width:92px;height:92px;border-radius:50%;background:#38b000;box-shadow:0 6px 0 #2a8500;display:grid;place-items:center;animation:pouls 1.6s ease-in-out infinite}
+#tourne .go svg{width:60%;height:60%}
+@keyframes pouls{50%{transform:scale(1.08)}}
+body.portrait-ok #tourne{display:none!important}
 #tourne .tel{transform-origin:100px 92px;animation:tourne 2.6s ease-in-out infinite}
 @keyframes tourne{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(90deg)}}
+#tourne>svg{width:min(60vw,280px)}
 @media (orientation:portrait){#tourne{display:grid}body:has(#parent.on) #tourne,body:has(#gate.on) #tourne{display:none}}
 .armoire>.obj{min-height:auto}
 .armoire{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:max-content;gap:8px;align-content:safe center;overflow:auto;padding:10px;min-height:0}
@@ -406,7 +410,7 @@ button.cel{box-shadow:0 3px 0 #b8c4d3}
  </div>
 </section>
 
-<div id="tourne" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M150 52 A70 70 0 0 1 166 120" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M152 112 L167 128 L180 108" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g class="tel"><rect x="72" y="40" width="56" height="104" rx="12" fill="#1d3557"/><rect x="78" y="52" width="44" height="80" rx="5" fill="#bde3ff"/><circle cx="100" cy="138" r="3" fill="#fff"/><path d="M90 104 L100 86 L110 104Z" fill="#38b000"/></g></svg></div>
+<button id="tourne" data-act="portrait" aria-label="Continuer"><svg viewBox="0 0 200 200"><path d="M150 52 A70 70 0 0 1 166 120" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M152 112 L167 128 L180 108" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g class="tel"><rect x="72" y="40" width="56" height="104" rx="12" fill="#1d3557"/><rect x="78" y="52" width="44" height="80" rx="5" fill="#bde3ff"/><circle cx="100" cy="138" r="3" fill="#fff"/><path d="M90 104 L100 86 L110 104Z" fill="#38b000"/></g></svg><span class="go"><svg viewBox="0 0 100 100"><path d="M38 28 L74 50 L38 72Z" fill="#fff"/></svg></span></button>
 <section class="screen" id="parent" aria-label="Espace parent"><div class="pp" id="pp"></div></section>
 </main>
 
@@ -3284,12 +3288,14 @@ const ACT={home:accueil,jouer:()=>jour().dodo?dodo():carte(),chambre,parent:port
  ile:b=>{const m=mdef(b.dataset.id);if(m.actif)return lancerSerie(m.id);b.classList.remove('non');void b.offsetWidth;b.classList.add('non');doux()},
  aide:()=>{if(!G||!G.it||G.verrou)return;appel('#cons');const p=G.it.tpl;if(p==='glisser'){appel('#slots .but');demoGlisse()}if(p==='trier')demoGlisse()},rep:repondre,valider,
  cel:b=>{if(!G||G.verrou)return;b.dataset.s=String((+b.dataset.s+1)%((G.it.k.couleurs||1)+1));b.classList.remove('faux');pop()},ouvrir,suite:apresCadeau,prendre,porter,k:b=>touche(b.dataset.k),
+ portrait:()=>{document.body.classList.add('portrait-ok');try{sessionStorage.setItem('nounours.portrait','1')}catch(e){}ACT.plein()},
  plein:()=>{const d=document.documentElement;try{const p=d.requestFullscreen&&d.requestFullscreen();if(p&&p.then)p.then(()=>{try{const l=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(l&&l.catch)l.catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}},
  duree:b=>{S.reglages.duree=+b.dataset.v;save();parent()},
  bonus:()=>{const j=jour();j.dodo=false;j.bonus+=5;save();parent()},
  reset:()=>{$('#resetRow').innerHTML='<span>Tout effacer pour ce profil ?</span><button class="btn danger" data-act="resetOk">Oui, effacer</button><button class="btn sec" data-act="parentR">Annuler</button>'},
  parentR:()=>parent(),
  resetOk:()=>{S=fresh();save();document.body.classList.toggle('calme',false);accueil()}};
+try{if(sessionStorage.getItem('nounours.portrait'))document.body.classList.add('portrait-ok')}catch(e){}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;ac();const f=ACT[b.dataset.act];if(f)f(b)});
 document.addEventListener('input',e=>{
  if(e.target.id==='prenom'){S.profil.prenom=e.target.value.trim().slice(0,20);save()}

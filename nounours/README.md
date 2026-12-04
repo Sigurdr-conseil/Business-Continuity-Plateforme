@@ -103,7 +103,7 @@ Chaque jeu a son modèle. Quelques exemples : tas d'objets → dé ou nombre (co
 **Autres éléments.**
 - **Exercices.** Six gabarits : toucher la bonne réponse ; toucher dans l'ordre ; colorier des cases ; glisser-déposer dans un panier ; trier dans plusieurs boîtes (toucher un objet le fait passer à la boîte suivante) ; mémoire (regarder, puis retrouver).
 - **Nounours.** Il est dessiné en SVG, avec 5 expressions et 54 objets superposables (29 communs, 25 rares, soit 5 par île). L'armoire montre d'abord les objets gagnés, puis des cases « ? » pour ceux qui restent à découvrir.
-- **Écran en paysage.** Le jeu se joue téléphone tourné. Tenu droit, un écran montre un téléphone qui pivote (sauf l'espace parent, lisible dans les deux sens). En plein écran, l'orientation est aussi verrouillée.
+- **Écran en paysage.** Le jeu se joue téléphone tourné. Tenu droit, un écran montre un téléphone qui pivote (sauf l'espace parent, lisible dans les deux sens). Si l'écran ne peut pas pivoter (application qui reste en portrait), le bouton vert le ferme et le jeu continue en portrait jusqu'à la fermeture de l'onglet. Le bouton tente aussi le plein écran avec l'orientation verrouillée.
 - **Écriture attachée.** Police Playwrite France Traditionnelle (Google, licence SIL Open Font License 1.1), embarquée dans le fichier et réduite aux minuscules a-z : le jeu reste hors ligne.
 - **Île conseillée.** Sur la carte, l'île qui brille est la moins jouée des 7 derniers jours.
 - **Sauvegarde.** La progression est enregistrée à la fin de chaque exercice, dans un format qui suit les tables SQLite prévues.
