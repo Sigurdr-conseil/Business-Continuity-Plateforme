@@ -9,7 +9,7 @@ Jeu éducatif hors ligne pour un enfant de 5 ans (Grande Section) : lettres, nom
 
 ## Contenu du prototype
 
-Les 5 îles sont jouables. Chacune propose **9 jeux** et **5 niveaux de difficulté**, soit 45 jeux. Chaque île démarre avec 5 à 7 jeux ; les autres apparaissent aux niveaux suivants. Chaque jeu se durcit lui-même à chaque niveau : plus d'objets, plus de choix, des réponses plus proches les unes des autres.
+Les 5 îles sont jouables. Chacune propose **9 jeux** (10 pour la Forêt des Lettres) et **5 niveaux de difficulté**, soit 46 jeux. Chaque île démarre avec 5 à 7 jeux ; les autres apparaissent aux niveaux suivants. Chaque jeu se durcit lui-même à chaque niveau : plus d'objets, plus de choix, des réponses plus proches les unes des autres.
 
 **Forêt des Lettres** (jeux purement visuels : ni nom ni son de lettre)
 
@@ -24,6 +24,7 @@ Les 5 îles sont jouables. Chacune propose **9 jeux** et **5 niveaux de difficul
 | Retrouver le même mot | 2 | 3 mots, une lettre changée → 5 mots, lettres inversées, en minuscules |
 | Lettre qui manque dans l'alphabet | 3 | A à F → tout l'alphabet, en minuscules |
 | Lettre qui manque dans un mot | 3 | dernière lettre → lettre du milieu, choix proches, modèle en minuscules |
+| Capitale et écriture attachée | 2 | capitale → lettre attachée (3 choix) → l'inverse, avec des lettres attachées qui se ressemblent (e l, m n u) → un mot en capitales à retrouver en écriture attachée |
 
 **Rivière des Nombres**
 
@@ -59,10 +60,10 @@ Les 5 îles sont jouables. Chacune propose **9 jeux** et **5 niveaux de difficul
 |---|---|---|
 | Couleurs | 1 | 4 couleurs → 11 couleurs (marron, gris, noir, blanc), 6 choix |
 | Formes | 1 | rond, carré, triangle → 9 formes (losange, ovale, cœur, hexagone), tournées, puis en contour |
-| Se repérer | 1 | sur / sous → à côté, devant, derrière, 5 choix |
-| Saisons | 1 | 2 arbres → suite des saisons avec un trou au début, au milieu ou à la fin |
-| Gauche / droite | 1 | 2 objets → 5 objets ; puis « juste à gauche de celui qui brille » |
-| Grand, petit, moyen | 1 | 2 tailles → 4 tailles proches, le moyen, puis la longueur des crayons |
+| Se repérer | 1 | sur / sous / à côté (3 choix) → devant, derrière, 5 choix |
+| Saisons | 1 | 3 arbres → suite des saisons avec un trou au début, au milieu ou à la fin |
+| Gauche / droite | 1 | 3 objets → 5 objets ; puis « juste à gauche de celui qui brille » |
+| Grand, petit, moyen | 1 | 3 tailles → 4 tailles proches, le moyen, puis la longueur des crayons |
 | Ranger dans l'ordre du temps | 2 | 3 images (pomme croquée, bonhomme de neige, bougie) → 4 images (plante, journée, verre) |
 | Météo et habits | 3 | quel habit pour ce temps → quel temps pour cet habit |
 | Mélanger les couleurs | 4 | rouge + jaune = ? (3 puis 4 choix) |
@@ -89,7 +90,7 @@ Les 5 îles sont jouables. Chacune propose **9 jeux** et **5 niveaux de difficul
 
 | Repère | Ce qu'il signifie |
 |---|---|
-| **Carte « modèle »** en haut à gauche (en haut de l'écran en portrait) | Ce qu'il faut faire. Flèche = « va avec ». Case orange en pointillés avec **?** = « trouve-le ». Case verte = exemple déjà réussi, à refaire de la même façon. |
+| **Carte « modèle »** en haut à gauche | Ce qu'il faut faire. Flèche = « va avec ». Case orange en pointillés avec **?** = « trouve-le ». Case verte = exemple déjà réussi, à refaire de la même façon. |
 | **La main** | Montre le geste : où toucher (île conseillée, coffre, objet neuf dans la chambre), et comment glisser un objet dans le panier. |
 | **Le but sur le panier** | Le nombre d'objets à mettre : un dé aux premiers niveaux, puis un chiffre. |
 | **Pastilles numérotées** | L'ordre dans lequel toucher (ranger, ordre du temps). |
@@ -101,7 +102,9 @@ Chaque jeu a son modèle. Quelques exemples : tas d'objets → dé ou nombre (co
 
 **Autres éléments.**
 - **Exercices.** Six gabarits : toucher la bonne réponse ; toucher dans l'ordre ; colorier des cases ; glisser-déposer dans un panier ; trier dans plusieurs boîtes (toucher un objet le fait passer à la boîte suivante) ; mémoire (regarder, puis retrouver).
-- **Nounours.** Il est dessiné en SVG, avec 5 expressions et 34 objets superposables (9 communs, 25 rares, soit 5 par île).
+- **Nounours.** Il est dessiné en SVG, avec 5 expressions et 54 objets superposables (29 communs, 25 rares, soit 5 par île). L'armoire montre d'abord les objets gagnés, puis des cases « ? » pour ceux qui restent à découvrir.
+- **Écran en paysage.** Le jeu se joue téléphone tourné. Tenu droit, un écran montre un téléphone qui pivote (sauf l'espace parent, lisible dans les deux sens). En plein écran, l'orientation est aussi verrouillée.
+- **Écriture attachée.** Police Playwrite France Traditionnelle (Google, licence SIL Open Font License 1.1), embarquée dans le fichier et réduite aux minuscules a-z : le jeu reste hors ligne.
 - **Île conseillée.** Sur la carte, l'île qui brille est la moins jouée des 7 derniers jours.
 - **Sauvegarde.** La progression est enregistrée à la fin de chaque exercice, dans un format qui suit les tables SQLite prévues.
 

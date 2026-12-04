@@ -77,3 +77,12 @@ Votre demande : « fais aussi la forêt des lettres comme ça ».
 - **Les mots sont ceux que l'enfant voit déjà en image** (OURS, VACHE, TRAIN, SAPIN, MOUTON…), toujours accompagnés du dessin.
 - **Ce qui reste hors du jeu.** Les jeux de son (« quel mot commence par mmm ? »), les syllabes et la lecture attendent une décision sur l'audio. L'ordre d'introduction des lettres reste à caler sur celui de l'école.
 - **Ce qu'il faudra vérifier avec l'enfant.** La police des lettres dépend du téléphone (un « a » à une ou deux boucles) : à vérifier sur l'appareil, et prévoir une police scolaire embarquée dans la version Flutter.
+
+## Objets, écriture attachée, paysage, niveau 1 (4 décembre 2026)
+
+Vos demandes, après la liste des améliorations possibles.
+
+- **29 objets communs au lieu de 9.** 20 nouveaux objets : chapeau de paille, béret, couronne en papier, casque de vélo, chapeau de fête, serre-tête, lunettes cœur et étoiles, masque, collier, foulard, cravate, tee-shirt étoile, salopette, tutu, pull, sucette, glace, cerf-volant, parapluie. Un objet commun par coffre : il faut environ 29 séries pour tout gagner, au lieu de 9.
+- **Jeu « capitale et écriture attachée » (10e jeu de la Forêt, dès le niveau 2).** L'écriture attachée utilise la police libre Playwrite France Traditionnelle, conçue pour l'apprentissage de l'écriture en France. Seules les minuscules attachées sont utilisées : les majuscules attachées ne sont pas attendues en Grande Section.
+- **Écran verrouillé en paysage.** Toutes les mises en page sont pensées pour le téléphone tourné. Tenu droit, le jeu affiche un téléphone qui pivote, sans texte. L'espace parent reste lisible en portrait. Dans la version Flutter, l'orientation sera fixée dans le manifeste Android.
+- **3 choix au niveau 1 pour se repérer, saisons, gauche / droite et tailles.** Avec 2 choix, la première erreur grisait la mauvaise carte et donnait la réponse. Avec 3, l'indice laisse encore un choix à faire.
