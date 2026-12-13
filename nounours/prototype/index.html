@@ -340,7 +340,14 @@ button.cel{box-shadow:0 3px 0 #b8c4d3}
  .side.tri .etiq{top:6px;left:50%;transform:translateX(-50%)}
  .side.colorier{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr)}
  .side.colorier .grille{width:min(calc(100cqw - 96px),calc(var(--c)*84px),calc((100cqh - 8px)*var(--c)/var(--l)))}
+ /* Téléphone tenu droit (ex. Galaxy S25 dans l'appli Claude, ~360×640) : les cartes se partagent la place au lieu de déborder */
+ .side{gap:10px}
+ .side:not(.glisser):not(.tri):not(.colorier){grid-auto-rows:minmax(0,1fr)}
+ .side>.card,.side>.card.pic,.side>.card.txt{min-height:0}
+ .side.glisser{grid-template-rows:auto minmax(64px,1fr) auto}
+ .side.glisser #dst{min-height:64px}
 }
+@media (max-aspect-ratio:1/1) and (max-height:820px){.top{min-height:64px;padding-block:6px;gap:10px}.rb.s{width:52px;height:52px}.main{gap:10px;padding:0 12px 12px}}
 @media (max-height:420px){.top{min-height:72px;padding-block:6px}.rb.s{width:58px;height:58px}}
 .calme *,.calme *::before{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
